@@ -57,6 +57,8 @@ public class ClayTextBox : UserControl
     protected override void OnEnter(EventArgs e) { base.OnEnter(e); _editor?.Focus(); }
     protected override void OnFontChanged(EventArgs e) { base.OnFontChanged(e); if (_editor is not null) _editor.Font = Font; }
 
+    protected override void OnPaintBackground(PaintEventArgs e) => ClayTheme.PaintBackground(this, e.Graphics);
+
     protected override void OnPaint(PaintEventArgs e)
     {
         base.OnPaint(e);

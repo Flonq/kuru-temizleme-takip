@@ -14,6 +14,8 @@ public class ClayMark : Control
         TabStop = false;
     }
 
+    protected override void OnPaintBackground(PaintEventArgs e) => ClayTheme.PaintBackground(this, e.Graphics);
+
     protected override void OnPaint(PaintEventArgs e)
     {
         base.OnPaint(e);

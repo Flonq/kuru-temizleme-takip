@@ -25,7 +25,7 @@ public class ClayButton : Button
         FlatStyle = FlatStyle.Flat;
         FlatAppearance.BorderSize = 0;
         UseVisualStyleBackColor = false;
-        BackColor = Color.Transparent;
+        BackColor = ClayTheme.Surface;
         ForeColor = ClayTheme.Ink;
         Cursor = Cursors.Hand;
         MinimumSize = new Size(150, 58);
@@ -47,8 +47,13 @@ public class ClayButton : Button
     protected override void OnGotFocus(EventArgs e) { base.OnGotFocus(e); Invalidate(); }
     protected override void OnLostFocus(EventArgs e) { _pressed = false; base.OnLostFocus(e); Invalidate(); }
 
+    protected override void OnPaintBackground(PaintEventArgs e) => ClayTheme.PaintBackground(this, e.Graphics);
+
     protected override void OnPaint(PaintEventArgs e)
     {
+        // ButtonBase bazı canlı WM_PAINT yollarında arka planı atlayabilir.
+        // Her kareyi baştan doldurmak siyah tamponu ve önceki kare izlerini önler.
+        ClayTheme.PaintBackground(this, e.Graphics);
         float scale = DeviceDpi / 96F;
         var body = new RectangleF(7 * scale, 4 * scale, Width - 19 * scale, Height - 19 * scale);
         if (_pressed && Enabled) body.Offset(1 * scale, 2 * scale);
@@ -66,7 +71,8 @@ public class ClayButton : Button
         TextRenderer.DrawText(e.Graphics, Text, Font, textBounds,
             Enabled ? ClayTheme.Ink : ClayTheme.Muted,
             TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter
-            | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
+            | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis
+            | TextFormatFlags.PreserveGraphicsClipping | TextFormatFlags.PreserveGraphicsTranslateTransform);
         if (Focused && ShowFocusCues && Enabled)
         {
             var focus = Rectangle.Round(body);

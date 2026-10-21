@@ -14,6 +14,7 @@ yapay zekâ ile müşteri bilgilendirme taslağı üreten bir masaüstü uygulam
 - İlk veritabanı migration'ı; ileride tablo eklerken mevcut veriler korunarak şema değiştirilebilir.
 - Ad, telefon ve açıklama doğrulaması; aynı telefonla çift kayıt engeli.
 - Gerçek SQLite dosyasında çalışan 25 veri bütünlüğü kontrolü.
+- Düğme arka planı, iç paneller ve kısmi yeniden çizim için 7 çizim kontrolü.
 - Ana pencere ve müşteri ekranında claymorphism tasarımı: pastel renkler,
   yuvarlatılmış kartlar, yumuşak gölgeler ve kabarık düğmeler.
 
@@ -84,6 +85,8 @@ Bu, bağımsız konsol kontrol projesidir; `dotnet test` yerine yukarıdaki komu
 Windows geçici klasöründe ayrı bir SQLite dosyası kullanır; gerçek müşteri veritabanına dokunmaz.
 Migration, kalıcılık, Türkçe arama, telefon normalleştirme, çift kayıt engeli,
 geçersiz ekleme/güncelleme ve silme kontrol edilir. Başarısızlıkta sıfırdan farklı çıkış kodu döner.
+Ayrıca başlangıçta siyah boyanan tamponlarda düğmelerin normal, devre dışı, üzerine gelme
+ve basılma durumları; panel arka planları ve kısmi çizimin sınırları doğrulanır.
 
 ## Dosyalar
 
@@ -103,6 +106,9 @@ geçersiz ekleme/güncelleme ve silme kontrol edilir. Başarısızlıkta sıfır
 
 21 Ekim 2026: ilk müşteri kaydı ve uygulama yeniden açılınca korunması kullanıcı tarafından doğrulandı.
 Claymorphism sürümü sıfır hata ve sıfır uyarıyla derlendi; 25 SQLite kontrolü geçti.
+Kullanıcının canlı pencerede bildirdiği siyah düğme zeminleri ve düğmelerin arkasında kalan
+yazılar, ortak arka plan çizimi ve GDI metin kırpma sınırları düzeltilerek giderildi.
+Toplam 32 otomatik kontrol geçti: 25 veritabanı ve 7 çizim kontrolü.
 Normal ve minimum pencere boyutlarının görüntüleri uygulama kontrollerinden render edilerek incelendi.
 Yeni giriş alanları ve düğmelerle ekleme, arama ve güncelleme, ayrı bir deneme veritabanında kontrol edildi.
 Önizlemelerde kullanılan örnek müşteri kayıtları kullanıcının gerçek veritabanına eklenmedi.
@@ -111,6 +117,7 @@ Yeni giriş alanları ve düğmelerle ekleme, arama ve güncelleme, ayrı bir de
 
 - [Microsoft EF Core SQLite sağlayıcısı](https://learn.microsoft.com/en-us/ef/core/providers/sqlite)
 - [Microsoft EF Core migration belgeleri](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/)
+- [WinForms özel çizilen düğmelerde şeffaf arka plan sorunu](https://github.com/dotnet/winforms/issues/13496)
 
 ## Geliştirme sırası
 

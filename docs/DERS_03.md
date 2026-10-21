@@ -11,6 +11,14 @@ Kullanıcı tercihi: ana pencere, müşteri ekranı ve sonraki ekranlar claymorp
 - Ana ekranda askı ve köpükleri temsil eden, kodla çizilmiş görsel.
 - Müşteri tablosunda hafif satır ayrımı ve seçili satır için lila vurgu.
 
+## Çizim düzeltmesi
+
+Canlı pencerede düğmelerin çevresinde siyah dikdörtgenler ve bazı düğmelerin arkasında
+başka alanlardan kalan yazılar görüldü. WinForms'un iç içe şeffaf kontrolleri için
+arka plan çizimine güvenmek yerine her kontrolün bulunduğu kart yüzeyi açıkça çiziliyor.
+Kart başlıkları, alt kontrollere arka plan olarak kopyalanmıyor. Metinler kendi çizim
+sınırları içinde tutuluyor. Bu durumlar için 7 otomatik çizim kontrolü eklendi.
+
 ## Yeni sürümü açma
 
 1. Çalışan uygulamayı kapat veya Visual Studio'da **Shift+F5** kullan.

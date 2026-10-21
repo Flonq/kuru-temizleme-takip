@@ -42,6 +42,7 @@ public class ClayDataGridView : DataGridView
         var bounds = new Rectangle(20, ColumnHeadersHeight + 20,
             Math.Max(1, ClientSize.Width - 40), Math.Max(1, ClientSize.Height - ColumnHeadersHeight - 40));
         TextRenderer.DrawText(e.Graphics, EmptyText, Font, bounds, ClayTheme.Muted,
-            TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak);
+            TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak
+            | TextFormatFlags.PreserveGraphicsClipping | TextFormatFlags.PreserveGraphicsTranslateTransform);
     }
 }

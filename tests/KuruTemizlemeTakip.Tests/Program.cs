@@ -71,6 +71,7 @@ try
     Dogrula(new MusteriService(testDb).Listele().All(m => m.Id != musteri.Id), "Silme yeni bağlantıda da kalıcıdır");
     Reddedilmeli(() => service.Sil(musteri.Id), "Silinmiş kayıt tekrar silinemez");
     Dogrula(service.Listele().Single().AdSoyad == "İpek Kaya", "Silme diğer müşteriyi etkilemez");
+    ClayRenderingChecks.Run(Dogrula);
     Console.WriteLine($"\n{kontrol} kontrol geçti. Test veritabanı: {testDb}");
     return 0;
 }

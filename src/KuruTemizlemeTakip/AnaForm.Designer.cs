@@ -33,8 +33,8 @@ partial class AnaForm
         components = new System.ComponentModel.Container();
         anaYerlesim = new TableLayoutPanel();
         heroCard = new ClayCard();
-        heroYerlesim = new TableLayoutPanel();
-        icerikYerlesim = new TableLayoutPanel();
+        heroYerlesim = new ClayTableLayoutPanel();
+        icerikYerlesim = new ClayTableLayoutPanel();
         etiketLabel = new Label();
         markaCizimi = new ClayMark();
         baslikLabel = new Label();

@@ -13,6 +13,38 @@ public static class ClayTheme
     public static readonly Color Peach = Color.FromArgb(249, 218, 207);
     public static readonly Color Accent = Color.FromArgb(112, 91, 172);
 
+    internal static void PaintBackground(Control control, Graphics graphics)
+    {
+        // İç içe şeffaf kontrollerde üst kontrolün OnPaint'ini çağırmak,
+        // başlıkların yanlış koordinatta tekrar çizilmesine neden olabilir.
+        // Yalnızca kart yüzeyini, çocuğun bulunduğu bölgeye çiziyoruz.
+        var state = graphics.Save();
+        try
+        {
+            graphics.SetClip(control.ClientRectangle, CombineMode.Intersect);
+            using var canvas = new SolidBrush(Canvas);
+            graphics.FillRectangle(canvas, control.ClientRectangle);
+            Point offset = control.Location;
+            for (Control? parent = control.Parent; parent is not null; parent = parent.Parent)
+            {
+                if (parent is ClayCard card)
+                {
+                    graphics.TranslateTransform(-offset.X, -offset.Y);
+                    card.PaintSurface(graphics);
+                    return;
+                }
+                if (parent.BackColor.A == 255)
+                {
+                    using var solid = new SolidBrush(parent.BackColor);
+                    graphics.FillRectangle(solid, control.ClientRectangle);
+                    return;
+                }
+                offset.Offset(parent.Left, parent.Top);
+            }
+        }
+        finally { graphics.Restore(state); }
+    }
+
     internal static Color Mix(Color first, Color second, float amount) => Color.FromArgb(
         (int)(first.R + (second.R - first.R) * amount),
         (int)(first.G + (second.G - first.G) * amount),
