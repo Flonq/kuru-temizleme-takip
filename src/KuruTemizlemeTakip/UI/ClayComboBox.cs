@@ -18,8 +18,8 @@ public class ClayComboBox : Control, IMessageFilter
             | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw
             | ControlStyles.SupportsTransparentBackColor | ControlStyles.Selectable, true);
         BackColor = Color.Transparent;
-        MinimumSize = new Size(0, 48);
-        Size = new Size(260, 48);
+        MinimumSize = new Size(0, 40);
+        Size = new Size(260, 40);
         TabStop = true;
         Cursor = Cursors.Hand;
         AccessibleRole = AccessibleRole.ComboBox;

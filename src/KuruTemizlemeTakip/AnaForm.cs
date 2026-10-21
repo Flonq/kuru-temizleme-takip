@@ -54,7 +54,7 @@ public partial class AnaForm : Form
         try
         {
             _aktifSayfa?.Hide();
-            sayfa.Dock = DockStyle.Top;
+            sayfa.Dock = DockStyle.Fill;
             sayfa.Margin = Padding.Empty;
             if (sayfa.Parent != icerikPanel) icerikPanel.Controls.Add(sayfa);
             _aktifSayfa = sayfa;
@@ -101,9 +101,9 @@ public partial class AnaForm : Form
     {
         if (_aktifSayfa is not null)
         {
-            _aktifSayfa.Height = Math.Max(icerikPanel.ClientSize.Height, _aktifSayfa.MinimumSize.Height);
+            _aktifSayfa.Size = icerikPanel.ClientSize;
             _aktifSayfa.PerformLayout();
-            // Bildirim yüksekliği değişince tablo panelinin önbellekteki satır ölçülerini de yenile.
+            // Pencere boyutu değişince tablo panelinin satır ölçülerini de yenile.
             foreach (Control icerik in _aktifSayfa.Controls) icerik.PerformLayout(icerik, nameof(Size));
         }
     }

@@ -16,9 +16,9 @@ public class ClayTextBox : UserControl
             | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw
             | ControlStyles.SupportsTransparentBackColor, true);
         BackColor = Color.Transparent;
-        Padding = new Padding(16, 12, 16, 12);
-        MinimumSize = new Size(0, 48);
-        Size = new Size(260, 48);
+        Padding = new Padding(14, 8, 14, 8);
+        MinimumSize = new Size(0, 40);
+        Size = new Size(260, 40);
         TabStop = false;
         _editor = new TextBox
         {

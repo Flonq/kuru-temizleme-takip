@@ -14,8 +14,8 @@ Gezinme üst menü üzerinden yapılır; ana sayfada ek gezinme düğmesi bulunm
 5. Müşteri adı alanına bir taslak yaz. Hizmetlere geçip müşterilere dön;
    yazdığın taslak ve arama koşulu korunmalı. Taslak, kaydet düğmesine basmadan veritabanına yazılmaz.
 6. Hizmet sayfasında da aynı geçişi dene. Aktif hizmet filtresi korunmalı.
-7. Pencereyi küçült. İçerik sığmazsa sağdaki kaydırma çubuğuyla aşağı in;
-   üst menü yerinde kalırken kayıt düğmelerine ulaşabilmelisin.
+7. Pencereyi en küçük boyutuna getir. Sayfa kaydırması olmadan girişlere ve kayıt
+   düğmelerine ulaşabilmelisin.
 
 ## Kodda ne değişti?
 
@@ -33,5 +33,5 @@ Uygulama kapanınca kaydedilmemiş taslaklar kaybolur; kaydedilen kayıtlar koru
 ## Doğrulama
 
 75 otomatik kontrol geçti. Bunların 13'ü tek pencere, menü geçişleri, Enter ile kayıt,
-taslakların korunması, küçük pencerede kaydırma ve kapanış davranışını kontrol eder.
+taslakların korunması, küçük pencerede ekrana sığma ve kapanış davranışını kontrol eder.
 Bu kontroller ayrı bir deneme veritabanı kullanır.

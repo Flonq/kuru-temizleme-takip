@@ -9,6 +9,14 @@ public class ClayButton : Button
     private ClayButtonTone _tone;
     private bool _hover;
     private bool _pressed;
+    private bool _compact;
+
+    [DefaultValue(false)]
+    public bool Compact
+    {
+        get => _compact;
+        set { _compact = value; Parent?.PerformLayout(); Invalidate(); }
+    }
 
     [DefaultValue(ClayButtonTone.Neutral)]
     public ClayButtonTone Tone
@@ -34,7 +42,8 @@ public class ClayButton : Button
     public override Size GetPreferredSize(Size proposedSize)
     {
         Size text = TextRenderer.MeasureText(Text, Font);
-        return new Size(Math.Max(MinimumSize.Width, text.Width + 48), Math.Max(MinimumSize.Height, text.Height + 34));
+        return new Size(Math.Max(MinimumSize.Width, text.Width + (Compact ? 32 : 48)),
+            Math.Max(MinimumSize.Height, text.Height + (Compact ? 20 : 34)));
     }
 
     protected override void OnMouseEnter(EventArgs e) { _hover = true; base.OnMouseEnter(e); Invalidate(); }
@@ -55,7 +64,7 @@ public class ClayButton : Button
         // Her kareyi baştan doldurmak siyah tamponu ve önceki kare izlerini önler.
         ClayTheme.PaintBackground(this, e.Graphics);
         float scale = DeviceDpi / 96F;
-        var body = new RectangleF(7 * scale, 4 * scale, Width - 19 * scale, Height - 19 * scale);
+        var body = new RectangleF(7 * scale, 4 * scale, Width - 19 * scale, Height - (Compact ? 14 : 19) * scale);
         if (_pressed && Enabled) body.Offset(1 * scale, 2 * scale);
         Color color = Tone switch
         {

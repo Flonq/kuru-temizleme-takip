@@ -4,6 +4,13 @@ using KuruTemizlemeTakip.Services;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
+if (args.Contains("--system-dpi"))
+{
+    Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+    Application.EnableVisualStyles();
+    Application.SetCompatibleTextRenderingDefault(false);
+}
+
 string testKlasoru = Path.Combine(Path.GetTempPath(), "KuruTemizlemeTakipTests", Guid.NewGuid().ToString("N"));
 string testDb = Path.Combine(testKlasoru, "test.db");
 int kontrol = 0;
@@ -75,6 +82,7 @@ try
     ClayRenderingChecks.Run(Dogrula);
     NavigationChecks.Run(testKlasoru, Dogrula);
     UiPolishChecks.Run(testKlasoru, Dogrula);
+    ScreenFitChecks.Run(testKlasoru, Dogrula);
     Console.WriteLine($"\n{kontrol} kontrol geçti. Test veritabanı: {testDb}");
     return 0;
 }

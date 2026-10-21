@@ -22,7 +22,7 @@ yapay zekâ ile müşteri bilgilendirme taslağı üreten bir masaüstü uygulam
 - Düğme arka planı, iç paneller ve kısmi yeniden çizim için 7 çizim kontrolü.
 - Hizmet kataloğu: ad, parça/kilogram birimi, fiyat düzenleme, arama ve aktif/pasif yönetimi.
 - Hizmet fiyatları tam sayı kuruş olarak saklanır; ikinci migration mevcut müşterileri korur.
-- Veritabanı, çizim, sayfa geçişleri ve bildirimler için toplam 94 otomatik kontrol.
+- Veritabanı, çizim, sayfa geçişleri ve bildirimler için toplam 114 otomatik kontrol.
 - Ana pencere ve müşteri ekranında claymorphism tasarımı: pastel renkler,
   yuvarlatılmış kartlar, yumuşak gölgeler ve kabarık düğmeler.
 
@@ -84,7 +84,7 @@ aktif hizmet filtresi bu kayıtları gizler. Fiyat düzenlemek aktiflik durumunu
 - `ClayTextBox`: yerel metin kutusunu saran yuvarlatılmış giriş alanları.
 - `ClayComboBox`: aynı pencere içinde çizilen, klavyeyle de kullanılan parça/kilogram listesi.
 - `ClayCheckBox`: aktif hizmet filtresi için pastel seçim kutusu.
-- `ClayNotice`: sayfa içindeki uyarı, işlem hatası ve silme onayı kartı.
+- `ClayNotice`: açıklama satırının yerini alan kompakt uyarı ve silme onayı alanı; sayfayı büyütmez.
 - `ClayDataGridView`: müşteri tablosu ve boş sonuç mesajı.
 - `ClayMark`: ana ekranda pencereyle ölçeklenen askı çizimi.
 
@@ -105,7 +105,7 @@ Ayrıca başlangıçta siyah boyanan tamponlarda düğmelerin normal, devre dı�
 ve basılma durumları; panel arka planları ve kısmi çizimin sınırları doğrulanır.
 Hizmet kontrolleri fiyat hassasiyetini, doğrulamayı, ad/birim tekilliğini, aktifliği
 ve ilk şemadan ikinci şemaya geçerken müşteri verilerinin korunmasını kapsar.
-Sayfa geçişleri, taslakların korunması, Enter ile kayıt, küçük pencerede kaydırma
+Sayfa geçişleri, taslakların korunması, Enter ile kayıt, küçük pencerede ekrana sığma
 ve ana pencere kapanınca sayfaların serbest bırakılması ayrıca kontrol edilir.
 
 ## Dosyalar
@@ -125,6 +125,7 @@ ve ana pencere kapanınca sayfaların serbest bırakılması ayrıca kontrol edi
 - `docs/DERS_05.md`: Git, GitHub, commit ve push akışı.
 - `docs/DERS_06.md`: tek pencere içinde sayfa geçişlerini deneme ve UserControl açıklaması.
 - `docs/DERS_07.md`: odak görünümü, özel birim listesi ve sayfa içi bildirimleri deneme.
+- `docs/TASARIM_KURALLARI.md`: yeni ekranlarda da uygulanacak ekrana sığma ve bildirim kuralları.
 
 `Models`, `Data`, `Services` ve `Views` klasörleri `src/KuruTemizlemeTakip` altındadır.
 
@@ -147,7 +148,12 @@ Tek pencere düzenine geçildikten sonra toplam 75 kontrol geçti. Müşteri ve 
 
 Ana sayfanın içerik düğmeleri kaldırıldı; menü tek gezinme noktasıdır. Noktalı odak çerçeveleri
 yumuşak vurgularla değiştirildi. Birim listesi, uyarılar ve silme onayı uygulamanın içinde
-çizilir. Son doğrulamada 94 kontrol geçti; derleme sıfır hata ve sıfır uyarıdır.
+çizilir. Son doğrulamada 114 kontrol geçti; derleme sıfır hata ve sıfır uyarıdır.
+
+Uyarı ve onaylar açıklama alanının yerinde gösterilir; ana sayfa kaydırma gerektirmez.
+Normal ve minimum pencere boyutlarında, %100 ve %125 ölçekle alanların, mesajların
+ve düğmelerin kırpılmadan sığdığı kontrol edildi. Kayıt tabloları ve uzun not alanları
+gerektiğinde kendi içlerinde kaydırılır.
 
 ## Teknik kaynaklar
 

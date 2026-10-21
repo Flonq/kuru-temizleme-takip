@@ -111,7 +111,7 @@ partial class AnaForm
         hizmetlerMenuButton.Click += HizmetlerButton_Click;
         icerikPanel.Name = "icerikPanel";
         icerikPanel.Dock = DockStyle.Fill;
-        icerikPanel.AutoScroll = true;
+        icerikPanel.AutoScroll = false;
         icerikPanel.Margin = Padding.Empty;
         icerikPanel.TabIndex = 1;
         icerikPanel.Controls.Add(anaYerlesim);
@@ -124,8 +124,8 @@ partial class AnaForm
         anaYerlesim.Controls.Add(etiketLabel, 0, 0);
         anaYerlesim.Controls.Add(heroCard, 0, 1);
         anaYerlesim.Controls.Add(durumLabel, 0, 2);
-        anaYerlesim.Dock = DockStyle.Top;
-        anaYerlesim.MinimumSize = new Size(1050, 620);
+        anaYerlesim.Dock = DockStyle.Fill;
+        anaYerlesim.MinimumSize = Size.Empty;
         anaYerlesim.Name = "anaYerlesim";
         anaYerlesim.Padding = new Padding(24);
         anaYerlesim.BackColor = ClayTheme.Canvas;

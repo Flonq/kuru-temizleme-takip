@@ -104,14 +104,14 @@ internal static class NavigationChecks
             "Tekrarlanan geçişler yeni sayfa veya pencere biriktirmez");
         home.Size = home.MinimumSize;
         Application.DoEvents();
-        dogrula(host.VerticalScroll.Visible && servicePage.Height >= servicePage.MinimumSize.Height,
-            "Küçük pencerede içerik kesilmeden dikey kaydırma kullanılabilir");
-        host.AutoScrollPosition = new Point(0, servicePage.Height);
+        dogrula(!host.VerticalScroll.Visible && !host.HorizontalScroll.Visible
+            && servicePage.Height == host.ClientSize.Height,
+            "Küçük pencerede sayfa kaydırma gerektirmeden ekrana sığar");
         Application.DoEvents();
         var save = Find<ClayButton>(servicePage, "kaydetButton");
         Rectangle bounds = host.RectangleToClient(save.RectangleToScreen(save.ClientRectangle));
         dogrula(bounds.Top >= 0 && bounds.Bottom <= host.ClientSize.Height,
-            "Küçük pencerede kaydırınca kaydet düğmesine ulaşılır");
+            "Küçük pencerede kaydet düğmesi doğrudan görünür");
         home.Close();
         dogrula(customerPage.IsDisposed && servicePage.IsDisposed
             && Application.OpenForms.Count == initialWindows,

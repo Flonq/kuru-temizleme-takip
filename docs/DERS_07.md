@@ -16,7 +16,7 @@ Başlık, açıklama ve askı çizimi boşalan alana göre yeniden yerleştirild
 6. Bir deneme müşterisini seçip silmeyi dene. Onay sayfanın içinde açılır.
    Enter ve Escape varsayılan olarak vazgeçer. Silmek için **Evet, sil** düğmesini açıkça seçmelisin.
 7. Pencereyi küçültüp aynı adımları dene. Bildirim açıkken de girişler üst üste binmemeli;
-   alt alanlara kaydırarak ulaşabilmelisin.
+   tüm alanlara ve eylemlere sayfayı kaydırmadan ulaşabilmelisin.
 
 Silme denemesinde yalnızca deneme kaydını kullan.
 
@@ -28,7 +28,7 @@ Silme denemesinde yalnızca deneme kaydını kullan.
 - `ClayComboBox`: alanı ve seçenekleri uygulama içinde çizer; klasik açılır Windows listesi kullanmaz.
   Dışarı tıklama, Escape, sayfa değişimi ve pencerenin kapanması seçenek listesini kapatır.
 - `ClayNotice`: doğrulama, işlem hataları ve silme onayı için aynı sayfa içinde gösterilen kart.
-  Bildirim açıkken form için ek yükseklik ayrılır. Kapanınca normal yerleşim geri gelir.
+  Bildirim, açıklama satırının yerini kullanır. Sayfanın yüksekliğini değiştirmez.
 
-94 otomatik kontrol geçti. Yeni kontroller ayrı deneme veritabanıyla çalışır;
+114 otomatik kontrol geçti. Yeni kontroller ayrı deneme veritabanıyla çalışır;
 gerçek müşteri veritabanını değiştirmez.

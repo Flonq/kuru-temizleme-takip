@@ -65,14 +65,14 @@ internal static class UiPolishChecks
         check(notice.Visible && !notice.OnayBekliyor && Application.OpenForms.Count == initialWindows + 1
             && services.Listele().Count == 1 && name.Text == "Geçersiz Fiyat Denemesi",
             "Geçersiz fiyat taslağı ve kayıtları koruyarak sayfa içinde uyarılır");
-        check(servicePage.MinimumSize.Height > normalHeight && home.AcceptButton == notice.VarsayilanDugme,
-            "Bildirim için yer ayrılır ve Enter uyarıyı kapatmaya yönlenir");
+        check(servicePage.MinimumSize.Height == normalHeight && home.AcceptButton == notice.VarsayilanDugme,
+            "Bildirim sayfayı büyütmez ve Enter uyarıyı kapatmaya yönlenir");
         Application.DoEvents();
         var unitBounds = servicePage.RectangleToClient(unit.RectangleToScreen(unit.ClientRectangle));
         var priceBounds = servicePage.RectangleToClient(price.RectangleToScreen(price.ClientRectangle));
         var save = Find<ClayButton>(servicePage, "kaydetButton");
         var saveBounds = servicePage.RectangleToClient(save.RectangleToScreen(save.ClientRectangle));
-        check(unitBounds.Bottom < priceBounds.Top && priceBounds.Bottom < saveBounds.Top,
+        check(!unitBounds.IntersectsWith(priceBounds) && priceBounds.Bottom < saveBounds.Top,
             "Uyarı açıkken giriş alanları ile kayıt düğmeleri üst üste binmez");
         home.DialogKey(Keys.Enter);
         check(!notice.Visible && servicePage.MinimumSize.Height == normalHeight && home.Visible,

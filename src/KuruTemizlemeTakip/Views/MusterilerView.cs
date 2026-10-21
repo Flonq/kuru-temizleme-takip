@@ -17,6 +17,7 @@ public partial class MusterilerView : UserControl
     {
         InitializeComponent();
         _service = service;
+        bildirim.DurumDegisti += (_, _) => altBaslikLabel.Visible = !bildirim.Acik;
     }
 
     public IButtonControl KaydetDugmesi => kaydetButton;
