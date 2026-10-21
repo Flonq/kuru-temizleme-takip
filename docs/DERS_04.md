@@ -47,7 +47,7 @@ Aynı adın parça ve kilogram birimleriyle ayrı tanımlanmasına izin verilir.
 - `HizmetBirimi` bir `enum` örneğidir; geçerli birimler Parça ve Kilogram ile sınırlanır.
 - `IHizmetService` ekranın ihtiyaç duyduğu işlemleri tanımlar.
 - `HizmetService`, veritabanı kayıtlarını ve çift kayıt kontrolünü yönetir.
-- `HizmetlerForm`, giriş alanlarını bu servise bağlar.
+- `HizmetlerView`, giriş alanlarını bu servise bağlar.
 - `ClayComboBox`, mevcut tasarıma uygun bir seçim alanıdır.
 
 Para C# tarafında `decimal` ile, SQLite'ta tam sayı kuruş olarak saklanır.
@@ -60,5 +60,5 @@ Eski şemada oluşturulmuş bir müşteri kaydının bu güncellemeden sonra kor
 
 ## Sonraki aşama
 
-GitHub hesabı hazır; uzak repo henüz oluşturulmadı. Bir sonraki adımda yerel commit geçmişi
-GitHub'a taşınacak. Ardından müşteriye hizmet kalemleri ekleyerek sipariş oluşturmayı geliştireceğiz.
+GitHub reposu oluşturuldu. Müşteri ve hizmet sayfaları aynı ana pencerede açılır.
+Sonraki aşamada müşteriye hizmet kalemleri ekleyerek sipariş oluşturmayı geliştireceğiz.

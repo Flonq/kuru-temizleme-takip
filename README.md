@@ -12,7 +12,8 @@ yapay zekâ ile müşteri bilgilendirme taslağı üreten bir masaüstü uygulam
 ## Şu an çalışan bölüm
 
 - C# ve .NET 10 ile Windows Forms proje iskeleti.
-- Ana pencereden açılan müşteri kayıt ekranı.
+- Tek ana pencere içinde Ana sayfa, Müşteriler ve Hizmetler menüleriyle geçiş.
+- Sayfa geçişlerinde korunan giriş taslakları ve arama koşulları.
 - Müşteri ekleme, listeleme, Türkçe ad veya telefonla arama, düzenleme ve onayla silme.
 - SQLite ve Entity Framework Core 10.0.13 ile kalıcı kayıtlar.
 - İlk veritabanı migration'ı; ileride tablo eklerken mevcut veriler korunarak şema değiştirilebilir.
@@ -21,7 +22,7 @@ yapay zekâ ile müşteri bilgilendirme taslağı üreten bir masaüstü uygulam
 - Düğme arka planı, iç paneller ve kısmi yeniden çizim için 7 çizim kontrolü.
 - Hizmet kataloğu: ad, parça/kilogram birimi, fiyat düzenleme, arama ve aktif/pasif yönetimi.
 - Hizmet fiyatları tam sayı kuruş olarak saklanır; ikinci migration mevcut müşterileri korur.
-- Hizmetler ve şema güncellemesi için 30 ek kontrol; toplam 62 otomatik kontrol.
+- Veritabanı, çizim ve sayfa geçişleri için toplam 75 otomatik kontrol.
 - Ana pencere ve müşteri ekranında claymorphism tasarımı: pastel renkler,
   yuvarlatılmış kartlar, yumuşak gölgeler ve kabarık düğmeler.
 
@@ -41,7 +42,7 @@ Sipariş kayıtları sonraki geliştirme aşamasıdır.
 1. `KuruTemizlemeTakip.sln` dosyasını açın.
 2. Çözümün yüklenmesini bekleyin.
 3. `F5` tuşuna basın veya yeşil Başlat düğmesini kullanın.
-4. Açılan pencerede **Müşterileri yönet** düğmesine basın.
+4. Üstteki **Müşteriler** menüsüne veya **Müşterileri yönet** kısayoluna basın.
 5. Ad soyad ve telefon yazarak **Müşteriyi ekle** düğmesini deneyin.
 6. Pencereyi kapatarak veya Visual Studio'da `Shift+F5` ile çalışmayı durdurun.
 
@@ -102,24 +103,27 @@ Ayrıca başlangıçta siyah boyanan tamponlarda düğmelerin normal, devre dı�
 ve basılma durumları; panel arka planları ve kısmi çizimin sınırları doğrulanır.
 Hizmet kontrolleri fiyat hassasiyetini, doğrulamayı, ad/birim tekilliğini, aktifliği
 ve ilk şemadan ikinci şemaya geçerken müşteri verilerinin korunmasını kapsar.
+Sayfa geçişleri, taslakların korunması, Enter ile kayıt, küçük pencerede kaydırma
+ve ana pencere kapanınca sayfaların serbest bırakılması ayrıca kontrol edilir.
 
 ## Dosyalar
 
 - `Program.cs`: uygulamanın başladığı yer.
-- `AnaForm.cs`: pencerenin davranışı ve düğme olayları.
+- `AnaForm.cs`: kalıcı menü, sayfa geçişleri ve Enter tuşunun açık sayfaya yönlendirilmesi.
 - `AnaForm.Designer.cs`: pencere üzerindeki kontroller ve yerleşim.
 - `docs/DERS_01.md`: ilk çalıştırma adımları ve kısa C# açıklamaları.
 - `Models/Musteri.cs`: müşteri sınıfı ve geçerli veri kuralları.
 - `Data/`: EF Core veritabanı modeli, dosya konumları ve migration'lar.
 - `Services/`: müşteri işlemlerini ekranlardan ayıran arayüz ve iş mantığı.
-- `Forms/MusterilerForm.cs`: müşteri ekranının davranışı.
+- `Views/MusterilerView.cs`: müşteri ekranının davranışı.
 - `docs/DERS_02.md`: müşteri ekranını deneme adımları ve OOP açıklamaları.
 - `Models/Hizmet.cs`: hizmet modeli ve fiyatlandırma birimi.
-- `Forms/HizmetlerForm.cs`: hizmet ve fiyat yönetimi ekranı.
+- `Views/HizmetlerView.cs`: hizmet ve fiyat yönetimi ekranı.
 - `docs/DERS_04.md`: hizmet ekleme, düzenleme ve aktiflik denemeleri.
 - `docs/DERS_05.md`: Git, GitHub, commit ve push akışı.
+- `docs/DERS_06.md`: tek pencere içinde sayfa geçişlerini deneme ve UserControl açıklaması.
 
-`Models`, `Data`, `Services` ve `Forms` klasörleri `src/KuruTemizlemeTakip` altındadır.
+`Models`, `Data`, `Services` ve `Views` klasörleri `src/KuruTemizlemeTakip` altındadır.
 
 ## Doğrulama durumu
 
@@ -134,6 +138,9 @@ yeniden aktifleştirme ayrı bir deneme veritabanında kontrol edildi.
 Normal ve minimum pencere boyutlarının görüntüleri uygulama kontrollerinden render edilerek incelendi.
 Yeni giriş alanları ve düğmelerle ekleme, arama ve güncelleme, ayrı bir deneme veritabanında kontrol edildi.
 Önizlemelerde kullanılan örnek müşteri kayıtları kullanıcının gerçek veritabanına eklenmedi.
+
+Tek pencere düzenine geçildikten sonra toplam 75 kontrol geçti. Müşteri ve hizmet ekranları
+`UserControl` sayfalarına dönüştürüldü; üst menüyle aynı pencere içinde açılıyor.
 
 ## Teknik kaynaklar
 

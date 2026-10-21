@@ -1,8 +1,8 @@
 using KuruTemizlemeTakip.UI;
 
-namespace KuruTemizlemeTakip.Forms;
+namespace KuruTemizlemeTakip.Views;
 
-partial class HizmetlerForm
+partial class HizmetlerView
 {
     private System.ComponentModel.IContainer components;
 
@@ -272,13 +272,11 @@ partial class HizmetlerForm
         Font = new Font("Segoe UI", 10F);
         ForeColor = ClayTheme.Ink;
         BackColor = ClayTheme.Canvas;
-        ClientSize = new Size(1180, 740);
-        MinimumSize = new Size(1100, 740);
-        Name = "HizmetlerForm";
-        Text = "Hizmetler ve fiyatlar - Kuru Temizleme Takip";
-        StartPosition = FormStartPosition.CenterParent;
+        Size = new Size(1180, 740);
+        MinimumSize = new Size(1050, 700);
+        Name = "HizmetlerView";
         Controls.Add(anaYerlesim);
-        Shown += HizmetlerForm_Shown;
+        Load += HizmetlerView_Load;
         ((System.ComponentModel.ISupportInitialize)hizmetlerGrid).EndInit();
         listeYerlesim.ResumeLayout(false);
         listeYerlesim.PerformLayout();

@@ -36,7 +36,7 @@ Silme işlemi kayıtları kalıcı kaldırır. Bu denemede kendi oluşturduğun 
 | `Data/TakipDbContext.cs` | Sınıfların veritabanı tablolarına eşlenmesini tanımlar. |
 | `Services/IMusteriService.cs` | Müşteri ekranının kullanacağı işlemleri tanımlar. |
 | `Services/MusteriService.cs` | Kayıt, arama, güncelleme ve silme işlemlerini gerçekleştirir. |
-| `Forms/MusterilerForm.cs` | Ekran olaylarını karşılar ve servisi çağırır. |
+| `Views/MusterilerView.cs` | Ekran olaylarını karşılar ve servisi çağırır. |
 
 Bu yollar uygulama projesinin içindedir.
 

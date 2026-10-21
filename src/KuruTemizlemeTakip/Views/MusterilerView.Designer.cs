@@ -1,8 +1,8 @@
-namespace KuruTemizlemeTakip.Forms;
+namespace KuruTemizlemeTakip.Views;
 
 using KuruTemizlemeTakip.UI;
 
-partial class MusterilerForm
+partial class MusterilerView
 {
     private System.ComponentModel.IContainer components;
 
@@ -267,15 +267,13 @@ partial class MusterilerForm
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         Font = new Font("Segoe UI", 10F);
-        ClientSize = new Size(1180, 740);
-        MinimumSize = new Size(1100, 740);
+        Size = new Size(1180, 740);
+        MinimumSize = new Size(1050, 700);
         ForeColor = ClayTheme.Ink;
         BackColor = ClayTheme.Canvas;
-        Name = "MusterilerForm";
-        Text = "Müşteriler - Kuru Temizleme Takip";
-        StartPosition = FormStartPosition.CenterParent;
+        Name = "MusterilerView";
         Controls.Add(anaYerlesim);
-        Shown += MusterilerForm_Shown;
+        Load += MusterilerView_Load;
         anaYerlesim.ResumeLayout(false);
         anaYerlesim.PerformLayout();
         editorGroup.ResumeLayout(false);

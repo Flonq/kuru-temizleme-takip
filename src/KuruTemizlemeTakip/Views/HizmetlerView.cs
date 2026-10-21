@@ -4,9 +4,9 @@ using KuruTemizlemeTakip.Data;
 using KuruTemizlemeTakip.Models;
 using KuruTemizlemeTakip.Services;
 
-namespace KuruTemizlemeTakip.Forms;
+namespace KuruTemizlemeTakip.Views;
 
-public partial class HizmetlerForm : Form
+public partial class HizmetlerView : UserControl
 {
     private readonly IHizmetService _service;
     private int? _duzenlenenId;
@@ -16,9 +16,9 @@ public partial class HizmetlerForm : Form
         public override string ToString() => Ad;
     }
 
-    public HizmetlerForm() : this(new HizmetService(UygulamaDosyalari.VeritabaniYolu)) { }
+    public HizmetlerView() : this(new HizmetService(UygulamaDosyalari.VeritabaniYolu)) { }
 
-    public HizmetlerForm(IHizmetService service)
+    public HizmetlerView(IHizmetService service)
     {
         InitializeComponent();
         _service = service;
@@ -28,8 +28,11 @@ public partial class HizmetlerForm : Form
         fiyatColumn.DefaultCellStyle.FormatProvider = CultureInfo.GetCultureInfo("tr-TR");
     }
 
-    private void HizmetlerForm_Shown(object? sender, EventArgs e)
+    public IButtonControl KaydetDugmesi => kaydetButton;
+
+    private void HizmetlerView_Load(object? sender, EventArgs e)
     {
+        if (_hazir) return;
         IslemYap(() =>
         {
             _service.VeritabaniniHazirla();

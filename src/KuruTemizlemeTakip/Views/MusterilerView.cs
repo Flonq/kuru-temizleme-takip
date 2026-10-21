@@ -3,24 +3,27 @@ using KuruTemizlemeTakip.Data;
 using KuruTemizlemeTakip.Models;
 using KuruTemizlemeTakip.Services;
 
-namespace KuruTemizlemeTakip.Forms;
+namespace KuruTemizlemeTakip.Views;
 
-public partial class MusterilerForm : Form
+public partial class MusterilerView : UserControl
 {
     private readonly IMusteriService _service;
     private int? _duzenlenenId;
     private bool _hazir;
 
-    public MusterilerForm() : this(new MusteriService(UygulamaDosyalari.VeritabaniYolu)) { }
+    public MusterilerView() : this(new MusteriService(UygulamaDosyalari.VeritabaniYolu)) { }
 
-    public MusterilerForm(IMusteriService service)
+    public MusterilerView(IMusteriService service)
     {
         InitializeComponent();
         _service = service;
     }
 
-    private void MusterilerForm_Shown(object? sender, EventArgs e)
+    public IButtonControl KaydetDugmesi => kaydetButton;
+
+    private void MusterilerView_Load(object? sender, EventArgs e)
     {
+        if (_hazir) return;
         IslemYap(() =>
         {
             _service.VeritabaniniHazirla();

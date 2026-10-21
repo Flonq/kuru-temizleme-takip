@@ -73,6 +73,7 @@ try
     Dogrula(service.Listele().Single().AdSoyad == "İpek Kaya", "Silme diğer müşteriyi etkilemez");
     HizmetChecks.Run(testKlasoru, Dogrula);
     ClayRenderingChecks.Run(Dogrula);
+    NavigationChecks.Run(testKlasoru, Dogrula);
     Console.WriteLine($"\n{kontrol} kontrol geçti. Test veritabanı: {testDb}");
     return 0;
 }
