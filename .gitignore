@@ -9,14 +9,32 @@
 *.db
 *.db-shm
 *.db-wal
+*.db-journal
 *.sqlite
 *.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+*.sqlite3-shm
+*.sqlite3-wal
+*.sqlite3-journal
+*.db.bak
+*.db.backup
+*.sqlite.bak
+*.sqlite3.bak
+/backups/
 .env
 .env.*
 !.env.example
 appsettings.Local.json
 appsettings.*.Local.json
 secrets.json
+
+# Yerel sertifikalar ve özel anahtarlar
+*.pfx
+*.p12
+*.pem
+*.key
 
 # Çalışma günlükleri
 *.log
