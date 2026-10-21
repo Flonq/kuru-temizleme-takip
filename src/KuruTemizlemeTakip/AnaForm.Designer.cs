@@ -1,5 +1,7 @@
 ﻿namespace KuruTemizlemeTakip;
 
+using KuruTemizlemeTakip.UI;
+
 partial class AnaForm
 {
     /// <summary>
@@ -30,71 +32,114 @@ partial class AnaForm
     {
         components = new System.ComponentModel.Container();
         anaYerlesim = new TableLayoutPanel();
+        heroCard = new ClayCard();
+        heroYerlesim = new TableLayoutPanel();
+        icerikYerlesim = new TableLayoutPanel();
+        etiketLabel = new Label();
+        markaCizimi = new ClayMark();
         baslikLabel = new Label();
         aciklamaLabel = new Label();
         adimLabel = new Label();
-        denemeButton = new Button();
+        denemeButton = new ClayButton();
         durumLabel = new Label();
         anaYerlesim.SuspendLayout();
+        heroCard.SuspendLayout();
+        heroYerlesim.SuspendLayout();
+        icerikYerlesim.SuspendLayout();
         SuspendLayout();
         //
         // anaYerlesim
         //
         anaYerlesim.ColumnCount = 1;
         anaYerlesim.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        anaYerlesim.Controls.Add(baslikLabel, 0, 0);
-        anaYerlesim.Controls.Add(aciklamaLabel, 0, 1);
-        anaYerlesim.Controls.Add(adimLabel, 0, 2);
-        anaYerlesim.Controls.Add(denemeButton, 0, 3);
-        anaYerlesim.Controls.Add(durumLabel, 0, 4);
+        anaYerlesim.Controls.Add(etiketLabel, 0, 0);
+        anaYerlesim.Controls.Add(heroCard, 0, 1);
+        anaYerlesim.Controls.Add(durumLabel, 0, 2);
         anaYerlesim.Dock = DockStyle.Fill;
         anaYerlesim.Name = "anaYerlesim";
         anaYerlesim.Padding = new Padding(32);
-        anaYerlesim.RowCount = 5;
-        anaYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        anaYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        anaYerlesim.BackColor = ClayTheme.Canvas;
+        anaYerlesim.RowCount = 3;
         anaYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         anaYerlesim.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         anaYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         anaYerlesim.TabIndex = 0;
+        etiketLabel.AutoSize = true;
+        etiketLabel.Text = "İŞLETME PANELİ";
+        etiketLabel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        etiketLabel.ForeColor = ClayTheme.Muted;
+        etiketLabel.Margin = new Padding(14, 0, 0, 18);
+        heroCard.Name = "heroCard";
+        heroCard.Dock = DockStyle.Fill;
+        heroCard.Margin = new Padding(0);
+        heroCard.Padding = new Padding(42, 38, 38, 38);
+        heroCard.Controls.Add(heroYerlesim);
+        heroYerlesim.ColumnCount = 2;
+        heroYerlesim.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 62F));
+        heroYerlesim.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38F));
+        heroYerlesim.RowCount = 1;
+        heroYerlesim.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        heroYerlesim.Dock = DockStyle.Fill;
+        heroYerlesim.BackColor = Color.Transparent;
+        heroYerlesim.Controls.Add(icerikYerlesim, 0, 0);
+        heroYerlesim.Controls.Add(markaCizimi, 1, 0);
+        icerikYerlesim.ColumnCount = 1;
+        icerikYerlesim.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        icerikYerlesim.RowCount = 5;
+        icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        icerikYerlesim.Dock = DockStyle.Fill;
+        icerikYerlesim.BackColor = Color.Transparent;
+        icerikYerlesim.Controls.Add(baslikLabel, 0, 0);
+        icerikYerlesim.Controls.Add(aciklamaLabel, 0, 1);
+        icerikYerlesim.Controls.Add(adimLabel, 0, 2);
+        icerikYerlesim.Controls.Add(denemeButton, 0, 3);
+        markaCizimi.Dock = DockStyle.Fill;
+        markaCizimi.Name = "markaCizimi";
         //
         // baslikLabel
         //
         baslikLabel.AutoSize = true;
         baslikLabel.Dock = DockStyle.Fill;
-        baslikLabel.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
-        baslikLabel.ForeColor = Color.FromArgb(26, 71, 92);
+        baslikLabel.Font = new Font("Segoe UI", 30F, FontStyle.Bold);
+        baslikLabel.ForeColor = ClayTheme.Ink;
+        baslikLabel.BackColor = Color.Transparent;
         baslikLabel.Margin = new Padding(0, 0, 0, 16);
         baslikLabel.Name = "baslikLabel";
-        baslikLabel.Text = "Kuru Temizleme Takip";
+        baslikLabel.Text = "Kuru Temizleme\nTakip";
         //
         // aciklamaLabel
         //
         aciklamaLabel.AutoSize = true;
         aciklamaLabel.Dock = DockStyle.Fill;
+        aciklamaLabel.ForeColor = ClayTheme.Muted;
+        aciklamaLabel.BackColor = Color.Transparent;
         aciklamaLabel.Margin = new Padding(0, 0, 0, 20);
         aciklamaLabel.Name = "aciklamaLabel";
-        aciklamaLabel.Text = "Müşterilerinizi, hizmetlerinizi ve siparişlerinizi tek yerden takip edin.";
+        aciklamaLabel.Text = "Müşterilerinizi kaydedin, bilgilerini güncelleyin ve ihtiyacınız olduğunda kolayca bulun.";
         //
         // adimLabel
         //
         adimLabel.AutoSize = true;
         adimLabel.Dock = DockStyle.Fill;
+        adimLabel.ForeColor = ClayTheme.Accent;
+        adimLabel.BackColor = Color.Transparent;
         adimLabel.Margin = new Padding(0, 0, 0, 20);
         adimLabel.Name = "adimLabel";
-        adimLabel.Text = "Müşteri bilgilerini ekleyin, arayın ve güncelleyin.";
+        adimLabel.Text = "Düzenli kayıtlar, kolay takip.";
         //
         // denemeButton
         //
         denemeButton.Anchor = AnchorStyles.Top | AnchorStyles.Left;
         denemeButton.AutoSize = true;
-        denemeButton.BackColor = Color.FromArgb(26, 71, 92);
-        denemeButton.FlatStyle = FlatStyle.Flat;
-        denemeButton.ForeColor = Color.White;
+        denemeButton.Tone = ClayButtonTone.Primary;
+        denemeButton.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
         denemeButton.Margin = new Padding(0);
-        denemeButton.MinimumSize = new Size(200, 48);
+        denemeButton.MinimumSize = new Size(250, 62);
         denemeButton.Name = "denemeButton";
-        denemeButton.Padding = new Padding(16, 8, 16, 8);
         denemeButton.TabIndex = 0;
         denemeButton.Text = "Müşterileri yönet";
         denemeButton.UseVisualStyleBackColor = false;
@@ -104,26 +149,30 @@ partial class AnaForm
         //
         durumLabel.AutoSize = true;
         durumLabel.Dock = DockStyle.Fill;
-        durumLabel.ForeColor = Color.FromArgb(80, 88, 95);
-        durumLabel.Margin = new Padding(0, 20, 0, 0);
+        durumLabel.ForeColor = ClayTheme.Muted;
+        durumLabel.Margin = new Padding(14, 18, 0, 0);
         durumLabel.Name = "durumLabel";
-        durumLabel.Text = "Müşteri kayıtları kullanıma hazır.";
+        durumLabel.Text = "●  Müşteri kayıtları kullanıma hazır.";
         //
         // AnaForm
         //
         AcceptButton = denemeButton;
-        AutoScaleDimensions = new SizeF(9F, 20F);
-        AutoScaleMode = AutoScaleMode.Font;
-        BackColor = Color.White;
-        ClientSize = new Size(860, 440);
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
+        BackColor = ClayTheme.Canvas;
+        ClientSize = new Size(1020, 660);
         Controls.Add(anaYerlesim);
         Font = new Font("Segoe UI", 11F);
-        MinimumSize = new Size(700, 420);
+        MinimumSize = new Size(920, 620);
         Name = "AnaForm";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Kuru Temizleme Takip";
         anaYerlesim.ResumeLayout(false);
         anaYerlesim.PerformLayout();
+        heroCard.ResumeLayout(false);
+        heroYerlesim.ResumeLayout(false);
+        icerikYerlesim.ResumeLayout(false);
+        icerikYerlesim.PerformLayout();
         ResumeLayout(false);
     }
 
@@ -133,6 +182,11 @@ partial class AnaForm
     private Label baslikLabel;
     private Label aciklamaLabel;
     private Label adimLabel;
-    private Button denemeButton;
+    private ClayButton denemeButton;
     private Label durumLabel;
+    private ClayCard heroCard;
+    private TableLayoutPanel heroYerlesim;
+    private TableLayoutPanel icerikYerlesim;
+    private Label etiketLabel;
+    private ClayMark markaCizimi;
 }

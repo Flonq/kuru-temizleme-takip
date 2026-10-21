@@ -34,6 +34,9 @@ public partial class MusterilerForm : Form
     private void ListeyiYenile()
     {
         var musteriler = _service.Listele(aramaTextBox.Text);
+        musterilerGrid.EmptyText = string.IsNullOrWhiteSpace(aramaTextBox.Text)
+            ? "Henüz müşteri yok.\nSoldaki formdan ilk kaydı ekleyin."
+            : "Aramanızla eşleşen müşteri bulunamadı.\nFarklı bir ad veya telefon deneyin.";
         musterilerGrid.DataSource = musteriler;
         musterilerGrid.ClearSelection();
         durumLabel.Text = $"{musteriler.Count} müşteri listeleniyor.";

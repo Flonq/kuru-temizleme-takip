@@ -14,6 +14,8 @@ yapay zekâ ile müşteri bilgilendirme taslağı üreten bir masaüstü uygulam
 - İlk veritabanı migration'ı; ileride tablo eklerken mevcut veriler korunarak şema değiştirilebilir.
 - Ad, telefon ve açıklama doğrulaması; aynı telefonla çift kayıt engeli.
 - Gerçek SQLite dosyasında çalışan 25 veri bütünlüğü kontrolü.
+- Ana pencere ve müşteri ekranında claymorphism tasarımı: pastel renkler,
+  yuvarlatılmış kartlar, yumuşak gölgeler ve kabarık düğmeler.
 
 Bu öğrenme aşamasında standart Windows Forms kontrolleri kullanılıyor.
 Teslim sürümüne DevExpress ve gerçek yapay zekâ entegrasyonu eklenecek.
@@ -58,6 +60,20 @@ Telefonlar Türkiye numarası olarak, başında sıfır bulunan 11 rakamla sakla
 Bu ilk sürümde her telefon bir müşteriye aittir.
 Beklenmeyen hatalar aynı klasörde `hatalar.log` dosyasına kaydedilir.
 
+## Tasarım
+
+`UI/` klasöründeki ortak bileşenler, Windows Forms üzerinde çizilen claymorphism görünümünü sağlar:
+
+- `ClayTheme`: renk paleti, yuvarlatılmış çizim yolları, gölge ve hacim çizimi.
+- `ClayCard`: içerik kartları.
+- `ClayButton`: fare, klavye odağı, basılma ve devre dışı durumları bulunan düğmeler.
+- `ClayTextBox`: yerel metin kutusunu saran yuvarlatılmış giriş alanları.
+- `ClayDataGridView`: müşteri tablosu ve boş sonuç mesajı.
+- `ClayMark`: ana ekranda pencereyle ölçeklenen askı çizimi.
+
+Arayüz DPI ölçeğine göre boyutlanır. Kayıt iş mantığı ve veritabanı modeli tasarımdan ayrıdır.
+DevExpress entegrasyonunda da bu görsel dil korunacak. Tasarım kararları `docs/DERS_03.md` içindedir.
+
 ## Otomatik kontroller
 
 ```powershell
@@ -85,9 +101,11 @@ geçersiz ekleme/güncelleme ve silme kontrol edilir. Başarısızlıkta sıfır
 
 ## Doğrulama durumu
 
-21 Ekim 2026: çözüm sıfır hata ve sıfır uyarıyla derlendi; 25 SQLite kontrolü geçti.
-Bu sürümün etkileşimli görsel kontrolü, bilgisayar kullanım aracının uygulama erişimi
-zaman aşımına uğradığı için tamamlanamadı. Kullanıcı denemesi Ders 2'de tarif edilmiştir.
+21 Ekim 2026: ilk müşteri kaydı ve uygulama yeniden açılınca korunması kullanıcı tarafından doğrulandı.
+Claymorphism sürümü sıfır hata ve sıfır uyarıyla derlendi; 25 SQLite kontrolü geçti.
+Normal ve minimum pencere boyutlarının görüntüleri uygulama kontrollerinden render edilerek incelendi.
+Yeni giriş alanları ve düğmelerle ekleme, arama ve güncelleme, ayrı bir deneme veritabanında kontrol edildi.
+Önizlemelerde kullanılan örnek müşteri kayıtları kullanıcının gerçek veritabanına eklenmedi.
 
 ## Teknik kaynaklar
 
