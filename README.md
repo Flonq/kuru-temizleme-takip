@@ -8,26 +8,31 @@ yapay zekâ ile müşteri bilgilendirme taslağı üreten bir masaüstü uygulam
 ## Şu an çalışan bölüm
 
 - C# ve .NET 10 ile Windows Forms proje iskeleti.
-- Ana pencere ve çalışan bir deneme düğmesi.
-- Visual Studio tasarımcısına uygun `AnaForm.cs` ve `AnaForm.Designer.cs` ayrımı.
+- Ana pencereden açılan müşteri kayıt ekranı.
+- Müşteri ekleme, listeleme, Türkçe ad veya telefonla arama, düzenleme ve onayla silme.
+- SQLite ve Entity Framework Core 10.0.13 ile kalıcı kayıtlar.
+- İlk veritabanı migration'ı; ileride tablo eklerken mevcut veriler korunarak şema değiştirilebilir.
+- Ad, telefon ve açıklama doğrulaması; aynı telefonla çift kayıt engeli.
+- Gerçek SQLite dosyasında çalışan 25 veri bütünlüğü kontrolü.
 
-Bu ilk öğrenme adımında standart Windows Forms kontrolleri kullanılıyor.
-Teslim sürümüne DevExpress, SQLite / EF Core ve gerçek yapay zekâ entegrasyonu eklenecek.
-Müşteri ve sipariş kayıtları henüz uygulanmadı.
+Bu öğrenme aşamasında standart Windows Forms kontrolleri kullanılıyor.
+Teslim sürümüne DevExpress ve gerçek yapay zekâ entegrasyonu eklenecek.
+Hizmet ve sipariş kayıtları sonraki geliştirme aşamasıdır.
 
 ## Gereksinimler
 
 - Windows.
 - Visual Studio Community 2026, .NET masaüstü geliştirme iş yükü.
 - .NET 10 SDK.
+- İlk NuGet paket geri yüklemesi için internet bağlantısı. Müşteri işlemleri çevrimdışı çalışır.
 
 ## Visual Studio ile çalıştırma
 
 1. `KuruTemizlemeTakip.sln` dosyasını açın.
 2. Çözümün yüklenmesini bekleyin.
 3. `F5` tuşuna basın veya yeşil Başlat düğmesini kullanın.
-4. Açılan pencerede **Uygulamayı dene** düğmesine basın.
-5. **İlk deneme başarılı** ileti kutusunu ve pencerenin altındaki durum yazısını kontrol edin.
+4. Açılan pencerede **Müşterileri yönet** düğmesine basın.
+5. Ad soyad ve telefon yazarak **Müşteriyi ekle** düğmesini deneyin.
 6. Pencereyi kapatarak veya Visual Studio'da `Shift+F5` ile çalışmayı durdurun.
 
 ## Komut satırı
@@ -39,12 +44,55 @@ dotnet build KuruTemizlemeTakip.sln
 dotnet run --project src/KuruTemizlemeTakip/KuruTemizlemeTakip.csproj
 ```
 
+## Veri saklama
+
+Müşteri ekranı ilk açıldığında veritabanı otomatik hazırlanır:
+
+```text
+%LOCALAPPDATA%\KuruTemizlemeTakip\takip.db
+```
+
+Kayıtlar uygulama kapanınca ve proje yeniden derlenince korunur.
+Telefonlar Türkiye numarası olarak, başında sıfır bulunan 11 rakamla saklanır.
+Örneğin `0532 123 45 67`, `5321234567` ve `+90 532 123 45 67` aynı numaradır.
+Bu ilk sürümde her telefon bir müşteriye aittir.
+Beklenmeyen hatalar aynı klasörde `hatalar.log` dosyasına kaydedilir.
+
+## Otomatik kontroller
+
+```powershell
+dotnet run --project tests/KuruTemizlemeTakip.Tests/KuruTemizlemeTakip.Tests.csproj
+```
+
+Bu, bağımsız konsol kontrol projesidir; `dotnet test` yerine yukarıdaki komutla çalışır.
+Windows geçici klasöründe ayrı bir SQLite dosyası kullanır; gerçek müşteri veritabanına dokunmaz.
+Migration, kalıcılık, Türkçe arama, telefon normalleştirme, çift kayıt engeli,
+geçersiz ekleme/güncelleme ve silme kontrol edilir. Başarısızlıkta sıfırdan farklı çıkış kodu döner.
+
 ## Dosyalar
 
 - `Program.cs`: uygulamanın başladığı yer.
 - `AnaForm.cs`: pencerenin davranışı ve düğme olayları.
 - `AnaForm.Designer.cs`: pencere üzerindeki kontroller ve yerleşim.
 - `docs/DERS_01.md`: ilk çalıştırma adımları ve kısa C# açıklamaları.
+- `Models/Musteri.cs`: müşteri sınıfı ve geçerli veri kuralları.
+- `Data/`: EF Core veritabanı modeli, dosya konumları ve migration'lar.
+- `Services/`: müşteri işlemlerini ekranlardan ayıran arayüz ve iş mantığı.
+- `Forms/MusterilerForm.cs`: müşteri ekranının davranışı.
+- `docs/DERS_02.md`: müşteri ekranını deneme adımları ve OOP açıklamaları.
+
+`Models`, `Data`, `Services` ve `Forms` klasörleri `src/KuruTemizlemeTakip` altındadır.
+
+## Doğrulama durumu
+
+21 Ekim 2026: çözüm sıfır hata ve sıfır uyarıyla derlendi; 25 SQLite kontrolü geçti.
+Bu sürümün etkileşimli görsel kontrolü, bilgisayar kullanım aracının uygulama erişimi
+zaman aşımına uğradığı için tamamlanamadı. Kullanıcı denemesi Ders 2'de tarif edilmiştir.
+
+## Teknik kaynaklar
+
+- [Microsoft EF Core SQLite sağlayıcısı](https://learn.microsoft.com/en-us/ef/core/providers/sqlite)
+- [Microsoft EF Core migration belgeleri](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/)
 
 ## Geliştirme sırası
 

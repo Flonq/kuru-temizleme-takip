@@ -1,5 +1,9 @@
 # Ders 1: İlk pencereyi çalıştırma
 
+Bu ders ilk sürümü anlatır ve kullanıcı tarafından tamamlandı.
+Güncel sürümde deneme düğmesinin yerine **Müşterileri yönet** düğmesi bulunur.
+Yeni adımlar için `DERS_02.md` dosyasına geç.
+
 ## Yapılacaklar
 
 1. Visual Studio başlangıç ekranında **Proje veya çözüm aç** seçeneğine tıkla.

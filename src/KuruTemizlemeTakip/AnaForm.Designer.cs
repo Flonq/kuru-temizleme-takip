@@ -82,7 +82,7 @@ partial class AnaForm
         adimLabel.Dock = DockStyle.Fill;
         adimLabel.Margin = new Padding(0, 0, 0, 20);
         adimLabel.Name = "adimLabel";
-        adimLabel.Text = "Hoş geldiniz. İlk denemeyi yapmak için aşağıdaki düğmeye tıklayın.";
+        adimLabel.Text = "Müşteri bilgilerini ekleyin, arayın ve güncelleyin.";
         //
         // denemeButton
         //
@@ -96,9 +96,9 @@ partial class AnaForm
         denemeButton.Name = "denemeButton";
         denemeButton.Padding = new Padding(16, 8, 16, 8);
         denemeButton.TabIndex = 0;
-        denemeButton.Text = "Uygulamayı dene";
+        denemeButton.Text = "Müşterileri yönet";
         denemeButton.UseVisualStyleBackColor = false;
-        denemeButton.Click += DenemeButton_Click;
+        denemeButton.Click += MusterilerButton_Click;
         //
         // durumLabel
         //
@@ -107,7 +107,7 @@ partial class AnaForm
         durumLabel.ForeColor = Color.FromArgb(80, 88, 95);
         durumLabel.Margin = new Padding(0, 20, 0, 0);
         durumLabel.Name = "durumLabel";
-        durumLabel.Text = "Hazır";
+        durumLabel.Text = "Müşteri kayıtları kullanıma hazır.";
         //
         // AnaForm
         //
