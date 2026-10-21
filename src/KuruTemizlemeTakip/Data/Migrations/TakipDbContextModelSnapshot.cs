@@ -16,6 +16,45 @@ namespace KuruTemizlemeTakip.Data.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.13");
 
+            modelBuilder.Entity("KuruTemizlemeTakip.Models.Hizmet", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Ad")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("AktifMi")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Birim")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("BirimFiyat")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("BirimFiyatKurus");
+
+                    b.Property<string>("NormalizeAd")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizeAd", "Birim")
+                        .IsUnique();
+
+                    b.ToTable("Hizmetler", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Hizmetler_Birim", "Birim IN (1, 2)");
+
+                            t.HasCheckConstraint("CK_Hizmetler_Fiyat", "BirimFiyatKurus > 0 AND BirimFiyatKurus <= 99999999");
+                        });
+                });
+
             modelBuilder.Entity("KuruTemizlemeTakip.Models.Musteri", b =>
                 {
                     b.Property<int>("Id")

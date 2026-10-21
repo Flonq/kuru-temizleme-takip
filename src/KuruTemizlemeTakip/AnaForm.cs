@@ -12,4 +12,10 @@ public partial class AnaForm : Form
         using var ekran = new Forms.MusterilerForm();
         ekran.ShowDialog(this);
     }
+
+    private void HizmetlerButton_Click(object? sender, EventArgs e)
+    {
+        using var ekran = new Forms.HizmetlerForm();
+        ekran.ShowDialog(this);
+    }
 }

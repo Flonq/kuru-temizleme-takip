@@ -15,12 +15,15 @@ yapay zekâ ile müşteri bilgilendirme taslağı üreten bir masaüstü uygulam
 - Ad, telefon ve açıklama doğrulaması; aynı telefonla çift kayıt engeli.
 - Gerçek SQLite dosyasında çalışan 25 veri bütünlüğü kontrolü.
 - Düğme arka planı, iç paneller ve kısmi yeniden çizim için 7 çizim kontrolü.
+- Hizmet kataloğu: ad, parça/kilogram birimi, fiyat düzenleme, arama ve aktif/pasif yönetimi.
+- Hizmet fiyatları tam sayı kuruş olarak saklanır; ikinci migration mevcut müşterileri korur.
+- Hizmetler ve şema güncellemesi için 30 ek kontrol; toplam 62 otomatik kontrol.
 - Ana pencere ve müşteri ekranında claymorphism tasarımı: pastel renkler,
   yuvarlatılmış kartlar, yumuşak gölgeler ve kabarık düğmeler.
 
 Bu öğrenme aşamasında standart Windows Forms kontrolleri kullanılıyor.
 Teslim sürümüne DevExpress ve gerçek yapay zekâ entegrasyonu eklenecek.
-Hizmet ve sipariş kayıtları sonraki geliştirme aşamasıdır.
+Sipariş kayıtları sonraki geliştirme aşamasıdır.
 
 ## Gereksinimler
 
@@ -61,6 +64,11 @@ Telefonlar Türkiye numarası olarak, başında sıfır bulunan 11 rakamla sakla
 Bu ilk sürümde her telefon bir müşteriye aittir.
 Beklenmeyen hatalar aynı klasörde `hatalar.log` dosyasına kaydedilir.
 
+Hizmetler **Hizmetler ve fiyatlar** ekranından yönetilir. Fiyatlar `125,50` veya `125.50`
+biçiminde, binlik ayırıcı olmadan girilir; veritabanında kuruş olarak tam sayıyla tutulur.
+Aynı ad ve birimle iki hizmet oluşturulamaz. Kullanılmayan hizmetler pasife alınır;
+aktif hizmet filtresi bu kayıtları gizler. Fiyat düzenlemek aktiflik durumunu değiştirmez.
+
 ## Tasarım
 
 `UI/` klasöründeki ortak bileşenler, Windows Forms üzerinde çizilen claymorphism görünümünü sağlar:
@@ -69,6 +77,7 @@ Beklenmeyen hatalar aynı klasörde `hatalar.log` dosyasına kaydedilir.
 - `ClayCard`: içerik kartları.
 - `ClayButton`: fare, klavye odağı, basılma ve devre dışı durumları bulunan düğmeler.
 - `ClayTextBox`: yerel metin kutusunu saran yuvarlatılmış giriş alanları.
+- `ClayComboBox`: claymorphism çerçevesi içinde parça/kilogram seçim alanı.
 - `ClayDataGridView`: müşteri tablosu ve boş sonuç mesajı.
 - `ClayMark`: ana ekranda pencereyle ölçeklenen askı çizimi.
 
@@ -87,6 +96,8 @@ Migration, kalıcılık, Türkçe arama, telefon normalleştirme, çift kayıt e
 geçersiz ekleme/güncelleme ve silme kontrol edilir. Başarısızlıkta sıfırdan farklı çıkış kodu döner.
 Ayrıca başlangıçta siyah boyanan tamponlarda düğmelerin normal, devre dışı, üzerine gelme
 ve basılma durumları; panel arka planları ve kısmi çizimin sınırları doğrulanır.
+Hizmet kontrolleri fiyat hassasiyetini, doğrulamayı, ad/birim tekilliğini, aktifliği
+ve ilk şemadan ikinci şemaya geçerken müşteri verilerinin korunmasını kapsar.
 
 ## Dosyalar
 
@@ -99,6 +110,9 @@ ve basılma durumları; panel arka planları ve kısmi çizimin sınırları do�
 - `Services/`: müşteri işlemlerini ekranlardan ayıran arayüz ve iş mantığı.
 - `Forms/MusterilerForm.cs`: müşteri ekranının davranışı.
 - `docs/DERS_02.md`: müşteri ekranını deneme adımları ve OOP açıklamaları.
+- `Models/Hizmet.cs`: hizmet modeli ve fiyatlandırma birimi.
+- `Forms/HizmetlerForm.cs`: hizmet ve fiyat yönetimi ekranı.
+- `docs/DERS_04.md`: hizmet ekleme, düzenleme ve aktiflik denemeleri.
 
 `Models`, `Data`, `Services` ve `Forms` klasörleri `src/KuruTemizlemeTakip` altındadır.
 
@@ -109,6 +123,9 @@ Claymorphism sürümü sıfır hata ve sıfır uyarıyla derlendi; 25 SQLite kon
 Kullanıcının canlı pencerede bildirdiği siyah düğme zeminleri ve düğmelerin arkasında kalan
 yazılar, ortak arka plan çizimi ve GDI metin kırpma sınırları düzeltilerek giderildi.
 Toplam 32 otomatik kontrol geçti: 25 veritabanı ve 7 çizim kontrolü.
+Hizmet kataloğu eklendikten sonra toplam 62 kontrol geçti; derleme sıfır hata ve sıfır uyarıdır.
+Hizmet ekranında ekleme, virgüllü/noktalı fiyat güncelleme, arama, pasife alma ve
+yeniden aktifleştirme ayrı bir deneme veritabanında kontrol edildi.
 Normal ve minimum pencere boyutlarının görüntüleri uygulama kontrollerinden render edilerek incelendi.
 Yeni giriş alanları ve düğmelerle ekleme, arama ve güncelleme, ayrı bir deneme veritabanında kontrol edildi.
 Önizlemelerde kullanılan örnek müşteri kayıtları kullanıcının gerçek veritabanına eklenmedi.
@@ -123,7 +140,7 @@ Yeni giriş alanları ve düğmelerle ekleme, arama ve güncelleme, ayrı bir de
 
 1. İlk pencereyi çalıştırma ve GitHub başlangıcı.
 2. Müşteri sınıfı, veritabanı ve müşteri kayıt işlemleri.
-3. Hizmetler, siparişler, ücret hesabı ve durum takibi.
+3. Hizmetler tamamlandı; sırada GitHub reposu, siparişler, ücret hesabı ve durum takibi.
 4. DevExpress ekranları ve ana ekran özetleri.
 5. Yapay zekâ ile bilgilendirme taslağı.
 6. Doğrulama, rapor ve canlı demo.

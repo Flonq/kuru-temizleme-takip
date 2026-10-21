@@ -41,6 +41,7 @@ partial class AnaForm
         aciklamaLabel = new Label();
         adimLabel = new Label();
         denemeButton = new ClayButton();
+        hizmetlerButton = new ClayButton();
         durumLabel = new Label();
         anaYerlesim.SuspendLayout();
         heroCard.SuspendLayout();
@@ -85,7 +86,8 @@ partial class AnaForm
         heroYerlesim.Controls.Add(markaCizimi, 1, 0);
         icerikYerlesim.ColumnCount = 1;
         icerikYerlesim.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        icerikYerlesim.RowCount = 5;
+        icerikYerlesim.RowCount = 6;
+        icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -97,6 +99,15 @@ partial class AnaForm
         icerikYerlesim.Controls.Add(aciklamaLabel, 0, 1);
         icerikYerlesim.Controls.Add(adimLabel, 0, 2);
         icerikYerlesim.Controls.Add(denemeButton, 0, 3);
+        icerikYerlesim.Controls.Add(hizmetlerButton, 0, 4);
+        hizmetlerButton.Name = "hizmetlerButton";
+        hizmetlerButton.Text = "Hizmetler ve fiyatlar";
+        hizmetlerButton.AutoSize = true;
+        hizmetlerButton.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        hizmetlerButton.MinimumSize = new Size(250, 62);
+        hizmetlerButton.Margin = new Padding(0, 6, 0, 0);
+        hizmetlerButton.TabIndex = 1;
+        hizmetlerButton.Click += HizmetlerButton_Click;
         markaCizimi.Dock = DockStyle.Fill;
         markaCizimi.Name = "markaCizimi";
         //
@@ -119,7 +130,7 @@ partial class AnaForm
         aciklamaLabel.BackColor = Color.Transparent;
         aciklamaLabel.Margin = new Padding(0, 0, 0, 20);
         aciklamaLabel.Name = "aciklamaLabel";
-        aciklamaLabel.Text = "Müşterilerinizi kaydedin, bilgilerini güncelleyin ve ihtiyacınız olduğunda kolayca bulun.";
+        aciklamaLabel.Text = "Müşteri kayıtlarınızı ve hizmet fiyatlarınızı tek yerden yönetin.";
         //
         // adimLabel
         //
@@ -152,7 +163,7 @@ partial class AnaForm
         durumLabel.ForeColor = ClayTheme.Muted;
         durumLabel.Margin = new Padding(14, 18, 0, 0);
         durumLabel.Name = "durumLabel";
-        durumLabel.Text = "●  Müşteri kayıtları kullanıma hazır.";
+        durumLabel.Text = "●  Müşteri ve hizmet kayıtları kullanıma hazır.";
         //
         // AnaForm
         //
@@ -183,6 +194,7 @@ partial class AnaForm
     private Label aciklamaLabel;
     private Label adimLabel;
     private ClayButton denemeButton;
+    private ClayButton hizmetlerButton;
     private Label durumLabel;
     private ClayCard heroCard;
     private TableLayoutPanel heroYerlesim;
