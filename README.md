@@ -2,6 +2,10 @@
 
 Nesne Tabanlı Programlama dersi bireysel dönem projesi.
 
+GitHub: [Flonq/kuru-temizleme-takip](https://github.com/Flonq/kuru-temizleme-takip)
+
+Repo geliştirme sırasında Private olarak tutulur. Ders tesliminde hocaya erişim sağlanacaktır.
+
 Hedef: müşterileri, hizmetleri ve siparişlerin teslim sürecini izleyen;
 yapay zekâ ile müşteri bilgilendirme taslağı üreten bir masaüstü uygulaması.
 
@@ -113,6 +117,7 @@ ve ilk şemadan ikinci şemaya geçerken müşteri verilerinin korunmasını kap
 - `Models/Hizmet.cs`: hizmet modeli ve fiyatlandırma birimi.
 - `Forms/HizmetlerForm.cs`: hizmet ve fiyat yönetimi ekranı.
 - `docs/DERS_04.md`: hizmet ekleme, düzenleme ve aktiflik denemeleri.
+- `docs/DERS_05.md`: Git, GitHub, commit ve push akışı.
 
 `Models`, `Data`, `Services` ve `Forms` klasörleri `src/KuruTemizlemeTakip` altındadır.
 
@@ -138,9 +143,9 @@ Yeni giriş alanları ve düğmelerle ekleme, arama ve güncelleme, ayrı bir de
 
 ## Geliştirme sırası
 
-1. İlk pencereyi çalıştırma ve GitHub başlangıcı.
+1. İlk pencere ve yerel commit geçmişi tamamlandı; GitHub reposu oluşturuldu.
 2. Müşteri sınıfı, veritabanı ve müşteri kayıt işlemleri.
-3. Hizmetler tamamlandı; sırada GitHub reposu, siparişler, ücret hesabı ve durum takibi.
+3. Hizmetler tamamlandı; sırada siparişler, ücret hesabı ve durum takibi.
 4. DevExpress ekranları ve ana ekran özetleri.
 5. Yapay zekâ ile bilgilendirme taslağı.
 6. Doğrulama, rapor ve canlı demo.
