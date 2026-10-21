@@ -48,8 +48,6 @@ partial class AnaForm
         baslikLabel = new Label();
         aciklamaLabel = new Label();
         adimLabel = new Label();
-        denemeButton = new ClayButton();
-        hizmetlerButton = new ClayButton();
         durumLabel = new Label();
         anaYerlesim.SuspendLayout();
         heroCard.SuspendLayout();
@@ -157,28 +155,17 @@ partial class AnaForm
         heroYerlesim.Controls.Add(markaCizimi, 1, 0);
         icerikYerlesim.ColumnCount = 1;
         icerikYerlesim.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        icerikYerlesim.RowCount = 6;
+        icerikYerlesim.RowCount = 5;
+        icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.Percent, 40F));
         icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        icerikYerlesim.RowStyles.Add(new RowStyle(SizeType.Percent, 60F));
         icerikYerlesim.Dock = DockStyle.Fill;
         icerikYerlesim.BackColor = Color.Transparent;
-        icerikYerlesim.Controls.Add(baslikLabel, 0, 0);
-        icerikYerlesim.Controls.Add(aciklamaLabel, 0, 1);
-        icerikYerlesim.Controls.Add(adimLabel, 0, 2);
-        icerikYerlesim.Controls.Add(denemeButton, 0, 3);
-        icerikYerlesim.Controls.Add(hizmetlerButton, 0, 4);
-        hizmetlerButton.Name = "hizmetlerButton";
-        hizmetlerButton.Text = "Hizmetler ve fiyatlar";
-        hizmetlerButton.AutoSize = true;
-        hizmetlerButton.Anchor = AnchorStyles.Top | AnchorStyles.Left;
-        hizmetlerButton.MinimumSize = new Size(250, 62);
-        hizmetlerButton.Margin = new Padding(0, 6, 0, 0);
-        hizmetlerButton.TabIndex = 1;
-        hizmetlerButton.Click += HizmetlerButton_Click;
+        icerikYerlesim.Controls.Add(baslikLabel, 0, 1);
+        icerikYerlesim.Controls.Add(aciklamaLabel, 0, 2);
+        icerikYerlesim.Controls.Add(adimLabel, 0, 3);
         markaCizimi.Dock = DockStyle.Fill;
         markaCizimi.Name = "markaCizimi";
         //
@@ -211,21 +198,7 @@ partial class AnaForm
         adimLabel.BackColor = Color.Transparent;
         adimLabel.Margin = new Padding(0, 0, 0, 20);
         adimLabel.Name = "adimLabel";
-        adimLabel.Text = "Düzenli kayıtlar, kolay takip.";
-        //
-        // denemeButton
-        //
-        denemeButton.Anchor = AnchorStyles.Top | AnchorStyles.Left;
-        denemeButton.AutoSize = true;
-        denemeButton.Tone = ClayButtonTone.Primary;
-        denemeButton.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-        denemeButton.Margin = new Padding(0);
-        denemeButton.MinimumSize = new Size(250, 62);
-        denemeButton.Name = "denemeButton";
-        denemeButton.TabIndex = 0;
-        denemeButton.Text = "Müşterileri yönet";
-        denemeButton.UseVisualStyleBackColor = false;
-        denemeButton.Click += MusterilerButton_Click;
+        adimLabel.Text = "İşlemler için üst menüden bir bölüm seçin.";
         //
         // durumLabel
         //
@@ -238,7 +211,6 @@ partial class AnaForm
         //
         // AnaForm
         //
-        AcceptButton = denemeButton;
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         BackColor = ClayTheme.Canvas;
@@ -264,8 +236,6 @@ partial class AnaForm
     private Label baslikLabel;
     private Label aciklamaLabel;
     private Label adimLabel;
-    private ClayButton denemeButton;
-    private ClayButton hizmetlerButton;
     private Label durumLabel;
     private ClayCard heroCard;
     private TableLayoutPanel heroYerlesim;

@@ -75,9 +75,11 @@ public class ClayButton : Button
             | TextFormatFlags.PreserveGraphicsClipping | TextFormatFlags.PreserveGraphicsTranslateTransform);
         if (Focused && ShowFocusCues && Enabled)
         {
-            var focus = Rectangle.Round(body);
-            focus.Inflate(-(int)(5 * scale), -(int)(5 * scale));
-            ControlPaint.DrawFocusRectangle(e.Graphics, focus, ClayTheme.Accent, color);
+            var focus = body;
+            focus.Inflate(-3 * scale, -3 * scale);
+            using var path = ClayTheme.Rounded(focus, 13 * scale);
+            using var pen = new Pen(Color.FromArgb(170, ClayTheme.Accent), 1.5F * scale);
+            e.Graphics.DrawPath(pen, path);
         }
     }
 }

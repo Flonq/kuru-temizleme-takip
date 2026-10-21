@@ -22,7 +22,7 @@ yapay zekâ ile müşteri bilgilendirme taslağı üreten bir masaüstü uygulam
 - Düğme arka planı, iç paneller ve kısmi yeniden çizim için 7 çizim kontrolü.
 - Hizmet kataloğu: ad, parça/kilogram birimi, fiyat düzenleme, arama ve aktif/pasif yönetimi.
 - Hizmet fiyatları tam sayı kuruş olarak saklanır; ikinci migration mevcut müşterileri korur.
-- Veritabanı, çizim ve sayfa geçişleri için toplam 75 otomatik kontrol.
+- Veritabanı, çizim, sayfa geçişleri ve bildirimler için toplam 94 otomatik kontrol.
 - Ana pencere ve müşteri ekranında claymorphism tasarımı: pastel renkler,
   yuvarlatılmış kartlar, yumuşak gölgeler ve kabarık düğmeler.
 
@@ -42,7 +42,7 @@ Sipariş kayıtları sonraki geliştirme aşamasıdır.
 1. `KuruTemizlemeTakip.sln` dosyasını açın.
 2. Çözümün yüklenmesini bekleyin.
 3. `F5` tuşuna basın veya yeşil Başlat düğmesini kullanın.
-4. Üstteki **Müşteriler** menüsüne veya **Müşterileri yönet** kısayoluna basın.
+4. Üstteki **Müşteriler** menüsüne basın.
 5. Ad soyad ve telefon yazarak **Müşteriyi ekle** düğmesini deneyin.
 6. Pencereyi kapatarak veya Visual Studio'da `Shift+F5` ile çalışmayı durdurun.
 
@@ -82,7 +82,9 @@ aktif hizmet filtresi bu kayıtları gizler. Fiyat düzenlemek aktiflik durumunu
 - `ClayCard`: içerik kartları.
 - `ClayButton`: fare, klavye odağı, basılma ve devre dışı durumları bulunan düğmeler.
 - `ClayTextBox`: yerel metin kutusunu saran yuvarlatılmış giriş alanları.
-- `ClayComboBox`: claymorphism çerçevesi içinde parça/kilogram seçim alanı.
+- `ClayComboBox`: aynı pencere içinde çizilen, klavyeyle de kullanılan parça/kilogram listesi.
+- `ClayCheckBox`: aktif hizmet filtresi için pastel seçim kutusu.
+- `ClayNotice`: sayfa içindeki uyarı, işlem hatası ve silme onayı kartı.
 - `ClayDataGridView`: müşteri tablosu ve boş sonuç mesajı.
 - `ClayMark`: ana ekranda pencereyle ölçeklenen askı çizimi.
 
@@ -122,6 +124,7 @@ ve ana pencere kapanınca sayfaların serbest bırakılması ayrıca kontrol edi
 - `docs/DERS_04.md`: hizmet ekleme, düzenleme ve aktiflik denemeleri.
 - `docs/DERS_05.md`: Git, GitHub, commit ve push akışı.
 - `docs/DERS_06.md`: tek pencere içinde sayfa geçişlerini deneme ve UserControl açıklaması.
+- `docs/DERS_07.md`: odak görünümü, özel birim listesi ve sayfa içi bildirimleri deneme.
 
 `Models`, `Data`, `Services` ve `Views` klasörleri `src/KuruTemizlemeTakip` altındadır.
 
@@ -141,6 +144,10 @@ Yeni giriş alanları ve düğmelerle ekleme, arama ve güncelleme, ayrı bir de
 
 Tek pencere düzenine geçildikten sonra toplam 75 kontrol geçti. Müşteri ve hizmet ekranları
 `UserControl` sayfalarına dönüştürüldü; üst menüyle aynı pencere içinde açılıyor.
+
+Ana sayfanın içerik düğmeleri kaldırıldı; menü tek gezinme noktasıdır. Noktalı odak çerçeveleri
+yumuşak vurgularla değiştirildi. Birim listesi, uyarılar ve silme onayı uygulamanın içinde
+çizilir. Son doğrulamada 94 kontrol geçti; derleme sıfır hata ve sıfır uyarıdır.
 
 ## Teknik kaynaklar
 

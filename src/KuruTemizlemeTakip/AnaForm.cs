@@ -25,21 +25,29 @@ public partial class AnaForm : Form
     }
 
     private void AnaSayfaButton_Click(object? sender, EventArgs e)
-        => SayfayiGoster(anaYerlesim, anaSayfaMenuButton, denemeButton);
+        => SayfayiGoster(anaYerlesim, anaSayfaMenuButton);
 
     private void MusterilerButton_Click(object? sender, EventArgs e)
     {
-        _musterilerView ??= new MusterilerView(_musteriService);
-        SayfayiGoster(_musterilerView, musterilerMenuButton, _musterilerView.KaydetDugmesi);
+        if (_musterilerView is null)
+        {
+            _musterilerView = new MusterilerView(_musteriService);
+            _musterilerView.Bildirim.DurumDegisti += Bildirim_DurumDegisti;
+        }
+        SayfayiGoster(_musterilerView, musterilerMenuButton);
     }
 
     private void HizmetlerButton_Click(object? sender, EventArgs e)
     {
-        _hizmetlerView ??= new HizmetlerView(_hizmetService);
-        SayfayiGoster(_hizmetlerView, hizmetlerMenuButton, _hizmetlerView.KaydetDugmesi);
+        if (_hizmetlerView is null)
+        {
+            _hizmetlerView = new HizmetlerView(_hizmetService);
+            _hizmetlerView.Bildirim.DurumDegisti += Bildirim_DurumDegisti;
+        }
+        SayfayiGoster(_hizmetlerView, hizmetlerMenuButton);
     }
 
-    private void SayfayiGoster(Control sayfa, ClayButton menuDugmesi, IButtonControl varsayilanDugme)
+    private void SayfayiGoster(Control sayfa, ClayButton menuDugmesi)
     {
         if (_aktifSayfa == sayfa) return;
         icerikPanel.SuspendLayout();
@@ -54,7 +62,7 @@ public partial class AnaForm : Form
             SayfayiBoyutlandir();
             sayfa.Show();
             sayfa.BringToFront();
-            AcceptButton = varsayilanDugme;
+            VarsayilanDugmeyiAyarla();
             foreach (var dugme in new[] { anaSayfaMenuButton, musterilerMenuButton, hizmetlerMenuButton })
                 dugme.Tone = dugme == menuDugmesi ? ClayButtonTone.Primary : ClayButtonTone.Neutral;
         }
@@ -62,11 +70,41 @@ public partial class AnaForm : Form
         sayfa.SelectNextControl(null, true, true, true, false);
     }
 
+    private void Bildirim_DurumDegisti(object? sender, EventArgs e)
+    {
+        SayfayiBoyutlandir();
+        VarsayilanDugmeyiAyarla();
+    }
+
+    private void VarsayilanDugmeyiAyarla()
+    {
+        var bildirim = _aktifSayfa switch
+        {
+            MusterilerView musteriler => musteriler.Bildirim,
+            HizmetlerView hizmetler => hizmetler.Bildirim,
+            _ => null
+        };
+        IButtonControl? kaydet = _aktifSayfa switch
+        {
+            MusterilerView musteriler => musteriler.KaydetDugmesi,
+            HizmetlerView hizmetler => hizmetler.KaydetDugmesi,
+            _ => null
+        };
+        AcceptButton = bildirim?.Visible == true ? bildirim.VarsayilanDugme : kaydet;
+        CancelButton = bildirim?.Visible == true ? bildirim.VarsayilanDugme : null;
+        if (CancelButton is Button kapatDugmesi) kapatDugmesi.DialogResult = DialogResult.None;
+    }
+
     private void IcerikPanel_Resize(object? sender, EventArgs e) => SayfayiBoyutlandir();
 
     private void SayfayiBoyutlandir()
     {
         if (_aktifSayfa is not null)
+        {
             _aktifSayfa.Height = Math.Max(icerikPanel.ClientSize.Height, _aktifSayfa.MinimumSize.Height);
+            _aktifSayfa.PerformLayout();
+            // Bildirim yüksekliği değişince tablo panelinin önbellekteki satır ölçülerini de yenile.
+            foreach (Control icerik in _aktifSayfa.Controls) icerik.PerformLayout(icerik, nameof(Size));
+        }
     }
 }

@@ -30,6 +30,8 @@ public partial class HizmetlerView : UserControl
 
     public IButtonControl KaydetDugmesi => kaydetButton;
 
+    public UI.ClayNotice Bildirim => bildirim;
+
     private void HizmetlerView_Load(object? sender, EventArgs e)
     {
         if (_hazir) return;
@@ -130,17 +132,16 @@ public partial class HizmetlerView : UserControl
 
     private void IslemYap(Action islem)
     {
-        try { UseWaitCursor = true; islem(); }
+        try { UseWaitCursor = true; bildirim.Kapat(); islem(); }
         catch (ValidationException ex)
         {
-            MessageBox.Show(this, ex.Message, "Bilgileri kontrol edin", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            bildirim.Goster("Bilgileri kontrol edin", ex.Message);
         }
         catch (Exception ex)
         {
             UygulamaDosyalari.HatayiKaydet(ex);
             durumLabel.Text = "İşlem tamamlanamadı.";
-            MessageBox.Show(this, "Hizmet işlemi tamamlanamadı. Ekranı yeniden açıp tekrar deneyin.",
-                "İşlem hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            bildirim.Goster("İşlem tamamlanamadı", "Hizmet işlemini tekrar deneyin. Sorun sürerse uygulamayı yeniden açın.", hata: true);
         }
         finally { UseWaitCursor = false; }
     }

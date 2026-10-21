@@ -16,6 +16,7 @@ partial class MusterilerView
     {
         components = new System.ComponentModel.Container();
         anaYerlesim = new TableLayoutPanel();
+        bildirim = new ClayNotice();
         baslikLabel = new Label();
         altBaslikLabel = new Label();
         listeCard = new ClayCard();
@@ -55,7 +56,8 @@ partial class MusterilerView
         anaYerlesim.ColumnCount = 2;
         anaYerlesim.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 380F));
         anaYerlesim.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        anaYerlesim.RowCount = 4;
+        anaYerlesim.RowCount = 5;
+        anaYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         anaYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         anaYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         anaYerlesim.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
@@ -68,9 +70,12 @@ partial class MusterilerView
         anaYerlesim.SetColumnSpan(baslikLabel, 2);
         anaYerlesim.Controls.Add(altBaslikLabel, 0, 1);
         anaYerlesim.SetColumnSpan(altBaslikLabel, 2);
-        anaYerlesim.Controls.Add(editorGroup, 0, 2);
-        anaYerlesim.Controls.Add(listeCard, 1, 2);
-        anaYerlesim.Controls.Add(durumLabel, 0, 3);
+        anaYerlesim.Controls.Add(bildirim, 0, 2);
+        anaYerlesim.SetColumnSpan(bildirim, 2);
+        bildirim.Dock = DockStyle.Fill;
+        anaYerlesim.Controls.Add(editorGroup, 0, 3);
+        anaYerlesim.Controls.Add(listeCard, 1, 3);
+        anaYerlesim.Controls.Add(durumLabel, 0, 4);
         anaYerlesim.SetColumnSpan(durumLabel, 2);
 
         baslikLabel.AutoSize = true;
@@ -290,6 +295,7 @@ partial class MusterilerView
         ResumeLayout(false);
     }
 
+    private ClayNotice bildirim;
     private TableLayoutPanel anaYerlesim;
     private Label baslikLabel;
     private ClayCard editorGroup;

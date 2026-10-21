@@ -21,6 +21,8 @@ public partial class MusterilerView : UserControl
 
     public IButtonControl KaydetDugmesi => kaydetButton;
 
+    public UI.ClayNotice Bildirim => bildirim;
+
     private void MusterilerView_Load(object? sender, EventArgs e)
     {
         if (_hazir) return;
@@ -107,17 +109,14 @@ public partial class MusterilerView : UserControl
     private void SilButton_Click(object? sender, EventArgs e)
     {
         if (SeciliMusteri is not { } musteri) return;
-        if (MessageBox.Show(this, $"{musteri.AdSoyad} adlı müşteri silinsin mi?",
-            "Müşteriyi sil", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
-            MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
-
-        IslemYap(() =>
+        bildirim.OnayIste("Müşteriyi sil", $"{musteri.AdSoyad} adlı müşteri silinsin mi? Bu işlem geri alınamaz.",
+            () => IslemYap(() =>
         {
             _service.Sil(musteri.Id);
             ListeyiYenile();
             if (_duzenlenenId == musteri.Id) FormuTemizle();
             durumLabel.Text += " Müşteri silindi.";
-        });
+        }));
     }
 
     private void IslemYap(Action islem)
@@ -125,19 +124,18 @@ public partial class MusterilerView : UserControl
         try
         {
             UseWaitCursor = true;
+            bildirim.Kapat();
             islem();
         }
         catch (ValidationException ex)
         {
-            MessageBox.Show(this, ex.Message, "Bilgileri kontrol edin", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            bildirim.Goster("Bilgileri kontrol edin", ex.Message);
         }
         catch (Exception ex)
         {
             UygulamaDosyalari.HatayiKaydet(ex);
             durumLabel.Text = "İşlem tamamlanamadı.";
-            MessageBox.Show(this, "Kayıt işlemi tamamlanamadı. Müşteri ekranını yeniden açıp tekrar deneyin. "
-                + "Sorun sürerse hata mesajı için destek isteyin.", "İşlem hatası",
-                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            bildirim.Goster("İşlem tamamlanamadı", "Müşteri işlemini tekrar deneyin. Sorun sürerse uygulamayı yeniden açın.", hata: true);
         }
         finally { UseWaitCursor = false; }
     }

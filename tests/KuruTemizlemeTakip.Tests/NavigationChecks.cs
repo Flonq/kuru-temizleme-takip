@@ -46,7 +46,7 @@ internal static class NavigationChecks
         dogrula(homeMenu.Tone == ClayButtonTone.Primary && host.Controls.Count == 1,
             "Başlangıçta yalnızca ana sayfa hazırlanır");
 
-        Find<ClayButton>(home, "denemeButton").PerformClick();
+        customerMenu.PerformClick();
         Application.DoEvents();
         var customerPage = host.Controls.OfType<MusterilerView>().Single();
         var customerGrid = Find<ClayDataGridView>(customerPage, "musterilerGrid");
@@ -89,11 +89,11 @@ internal static class NavigationChecks
             "Sayfaya dönüşte müşteri taslağı ve arama korunur");
         homeMenu.PerformClick();
         dogrula(!customerPage.Visible && !servicePage.Visible && homeMenu.Tone == ClayButtonTone.Primary
-            && home.AcceptButton == Find<ClayButton>(home, "denemeButton"),
+            && home.AcceptButton is null,
             "Ana sayfaya dönüşte menü ve Enter davranışı güncellenir");
-        Find<ClayButton>(home, "hizmetlerButton").PerformClick();
+        serviceMenu.PerformClick();
         dogrula(servicePage.Visible && onlyActive.Checked && serviceName.Text == "Kaydedilmemiş hizmet",
-            "Ana sayfa kısayolu da aynı hizmet sayfasını ve taslağı korur");
+            "Menüden hizmet sayfasına dönüşte aynı taslak ve filtre korunur");
 
         for (int i = 0; i < 5; i++)
         {

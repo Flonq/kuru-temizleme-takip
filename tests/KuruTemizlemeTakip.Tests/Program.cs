@@ -74,6 +74,7 @@ try
     HizmetChecks.Run(testKlasoru, Dogrula);
     ClayRenderingChecks.Run(Dogrula);
     NavigationChecks.Run(testKlasoru, Dogrula);
+    UiPolishChecks.Run(testKlasoru, Dogrula);
     Console.WriteLine($"\n{kontrol} kontrol geçti. Test veritabanı: {testDb}");
     return 0;
 }

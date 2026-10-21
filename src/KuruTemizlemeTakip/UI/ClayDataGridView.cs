@@ -35,6 +35,14 @@ public class ClayDataGridView : DataGridView
         RowTemplate.Height = 44;
     }
 
+    protected override void OnCellPainting(DataGridViewCellPaintingEventArgs e)
+    {
+        base.OnCellPainting(e);
+        if (e.Handled || e.RowIndex < 0 || e.ColumnIndex < 0) return;
+        e.Paint(e.ClipBounds, e.PaintParts & ~DataGridViewPaintParts.Focus);
+        e.Handled = true;
+    }
+
     protected override void OnPaint(PaintEventArgs e)
     {
         base.OnPaint(e);

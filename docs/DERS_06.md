@@ -2,7 +2,7 @@
 
 Ana sayfa, müşteriler ve hizmetler artık aynı pencerenin içinde gösterilir.
 Üstteki menü her sayfada görünür; açık sayfanın düğmesi lila renkle vurgulanır.
-Ana sayfadaki iki büyük düğme de aynı sayfalara kısayoldur.
+Gezinme üst menü üzerinden yapılır; ana sayfada ek gezinme düğmesi bulunmaz.
 
 ## Güncel sürümü açma
 
@@ -24,7 +24,7 @@ Ana sayfadaki iki büyük düğme de aynı sayfalara kısayoldur.
   Bunlar bağımsız pencere açmak yerine ana pencerenin içine yerleşir.
 - Her sayfa ilk kullanımda oluşturulur. Geçişlerde aynı nesne gizlenip gösterilir;
   böylece taslaklar ve aramalar uygulama açıkken korunur.
-- `AcceptButton`, açık sayfanın kaydet düğmesine bağlanır. Ana sayfada Enter, müşteri kısayolunu çalıştırır.
+- `AcceptButton`, açık sayfanın kaydet düğmesine bağlanır. Ana sayfada varsayılan bir Enter işlemi yoktur.
 - Ana pencere kapatıldığında içerdiği sayfalar da kapatılır ve kaynakları serbest bırakılır.
 
 Bu düzenleme veritabanı şemasını veya mevcut müşteri ve hizmet kayıtlarını değiştirmez.

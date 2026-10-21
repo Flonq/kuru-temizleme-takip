@@ -10,7 +10,7 @@ Ek bir veritabanı programı kurman gerekmiyor; SQLite dosyası otomatik hazırl
 3. Üstte çalıştırılacak projenin **KuruTemizlemeTakip** olduğuna bak.
    Yanlışsa Çözüm Gezgini'ndeki aynı adlı projeye sağ tıklayıp **Başlangıç Projesi Olarak Ayarla** seç.
 4. **F5** ile çalıştır. İlk seferde paket geri yüklemesinin bitmesini bekle.
-5. Ana penceredeki **Müşterileri yönet** düğmesine bas.
+5. Üst menüdeki **Müşteriler** düğmesine bas.
 
 ## Deneme sırası
 

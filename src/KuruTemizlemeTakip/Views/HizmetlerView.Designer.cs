@@ -16,6 +16,7 @@ partial class HizmetlerView
     {
         components = new System.ComponentModel.Container();
         anaYerlesim = new TableLayoutPanel();
+        bildirim = new ClayNotice();
         baslikLabel = new Label();
         altBaslikLabel = new Label();
         editorCard = new ClayCard();
@@ -34,7 +35,7 @@ partial class HizmetlerView
         listeYerlesim = new ClayTableLayoutPanel();
         aramaLabel = new Label();
         aramaTextBox = new ClayTextBox();
-        sadeceAktiflerCheckBox = new CheckBox();
+        sadeceAktiflerCheckBox = new ClayCheckBox();
         hizmetlerGrid = new ClayDataGridView();
         idColumn = new DataGridViewTextBoxColumn();
         adColumn = new DataGridViewTextBoxColumn();
@@ -59,7 +60,8 @@ partial class HizmetlerView
         anaYerlesim.ColumnCount = 2;
         anaYerlesim.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 380));
         anaYerlesim.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        anaYerlesim.RowCount = 4;
+        anaYerlesim.RowCount = 5;
+        anaYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         anaYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         anaYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         anaYerlesim.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
@@ -68,9 +70,12 @@ partial class HizmetlerView
         anaYerlesim.SetColumnSpan(baslikLabel, 2);
         anaYerlesim.Controls.Add(altBaslikLabel, 0, 1);
         anaYerlesim.SetColumnSpan(altBaslikLabel, 2);
-        anaYerlesim.Controls.Add(editorCard, 0, 2);
-        anaYerlesim.Controls.Add(listeCard, 1, 2);
-        anaYerlesim.Controls.Add(durumLabel, 0, 3);
+        anaYerlesim.Controls.Add(bildirim, 0, 2);
+        anaYerlesim.SetColumnSpan(bildirim, 2);
+        bildirim.Dock = DockStyle.Fill;
+        anaYerlesim.Controls.Add(editorCard, 0, 3);
+        anaYerlesim.Controls.Add(listeCard, 1, 3);
+        anaYerlesim.Controls.Add(durumLabel, 0, 4);
         anaYerlesim.SetColumnSpan(durumLabel, 2);
         baslikLabel.AutoSize = true;
         baslikLabel.Text = "Hizmetler ve fiyatlar";
@@ -289,6 +294,7 @@ partial class HizmetlerView
         ResumeLayout(false);
     }
 
+    private ClayNotice bildirim;
     private TableLayoutPanel anaYerlesim;
     private Label baslikLabel;
     private Label altBaslikLabel;
@@ -308,7 +314,7 @@ partial class HizmetlerView
     private ClayTableLayoutPanel listeYerlesim;
     private Label aramaLabel;
     private ClayTextBox aramaTextBox;
-    private CheckBox sadeceAktiflerCheckBox;
+    private ClayCheckBox sadeceAktiflerCheckBox;
     private ClayDataGridView hizmetlerGrid;
     private DataGridViewTextBoxColumn idColumn;
     private DataGridViewTextBoxColumn adColumn;
