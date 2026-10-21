@@ -1,0 +1,22 @@
+# Visual Studio ve derleme çıktıları
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# Yerel veriler ve ayarlar
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+
+# Çalışma günlükleri
+*.log
