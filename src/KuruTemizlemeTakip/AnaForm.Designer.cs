@@ -38,6 +38,7 @@ partial class AnaForm
         anaSayfaMenuButton = new ClayButton();
         musterilerMenuButton = new ClayButton();
         hizmetlerMenuButton = new ClayButton();
+        siparislerMenuButton = new ClayButton();
         icerikPanel = new Panel();
         anaYerlesim = new TableLayoutPanel();
         heroCard = new ClayCard();
@@ -88,6 +89,7 @@ partial class AnaForm
         menuDugmeleri.Controls.Add(anaSayfaMenuButton);
         menuDugmeleri.Controls.Add(musterilerMenuButton);
         menuDugmeleri.Controls.Add(hizmetlerMenuButton);
+        menuDugmeleri.Controls.Add(siparislerMenuButton);
         anaSayfaMenuButton.Name = "anaSayfaMenuButton";
         anaSayfaMenuButton.Text = "Ana sayfa";
         anaSayfaMenuButton.AutoSize = true;
@@ -109,6 +111,13 @@ partial class AnaForm
         hizmetlerMenuButton.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
         hizmetlerMenuButton.TabIndex = 2;
         hizmetlerMenuButton.Click += HizmetlerButton_Click;
+        siparislerMenuButton.Name = "siparislerMenuButton";
+        siparislerMenuButton.Text = "Siparişler";
+        siparislerMenuButton.AutoSize = true;
+        siparislerMenuButton.MinimumSize = new Size(130, 58);
+        siparislerMenuButton.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        siparislerMenuButton.TabIndex = 3;
+        siparislerMenuButton.Click += SiparislerButton_Click;
         icerikPanel.Name = "icerikPanel";
         icerikPanel.Dock = DockStyle.Fill;
         icerikPanel.AutoScroll = false;
@@ -188,7 +197,7 @@ partial class AnaForm
         aciklamaLabel.BackColor = Color.Transparent;
         aciklamaLabel.Margin = new Padding(0, 0, 0, 20);
         aciklamaLabel.Name = "aciklamaLabel";
-        aciklamaLabel.Text = "Müşteri kayıtlarınızı ve hizmet fiyatlarınızı tek yerden yönetin.";
+        aciklamaLabel.Text = "Müşterileri, hizmet fiyatlarını ve siparişlerin teslim durumunu tek yerden yönetin.";
         //
         // adimLabel
         //
@@ -207,7 +216,7 @@ partial class AnaForm
         durumLabel.ForeColor = ClayTheme.Muted;
         durumLabel.Margin = new Padding(14, 18, 0, 0);
         durumLabel.Name = "durumLabel";
-        durumLabel.Text = "●  Müşteri ve hizmet kayıtları kullanıma hazır.";
+        durumLabel.Text = "Müşteriler  ·  Hizmetler  ·  Siparişler";
         //
         // AnaForm
         //
@@ -249,5 +258,6 @@ partial class AnaForm
     private ClayButton anaSayfaMenuButton;
     private ClayButton musterilerMenuButton;
     private ClayButton hizmetlerMenuButton;
+    private ClayButton siparislerMenuButton;
     private Panel icerikPanel;
 }

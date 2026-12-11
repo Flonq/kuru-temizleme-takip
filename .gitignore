@@ -35,6 +35,7 @@ secrets.json
 *.p12
 *.pem
 *.key
+DevExpress_License.txt
 
 # Çalışma günlükleri
 *.log

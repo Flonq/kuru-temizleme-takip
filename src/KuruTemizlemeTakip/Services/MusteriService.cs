@@ -70,7 +70,13 @@ public sealed class MusteriService(string veritabaniYolu) : IMusteriService
         using var db = new TakipDbContext(_ayarlar);
         var musteri = db.Musteriler.Find(id)
             ?? throw new ValidationException("Müşteri kaydı bulunamadı. Listeyi yenileyin.");
+        if (db.Siparisler.Any(s => s.MusteriId == id))
+            throw new ValidationException("Sipariş geçmişi olan bir müşteri silinemez.");
         db.Musteriler.Remove(musteri);
-        db.SaveChanges();
+        try { db.SaveChanges(); }
+        catch (DbUpdateException ex) when (ex.InnerException is SqliteException { SqliteErrorCode: 19 })
+        {
+            throw new ValidationException("Sipariş geçmişi olan bir müşteri silinemez.", ex);
+        }
     }
 }

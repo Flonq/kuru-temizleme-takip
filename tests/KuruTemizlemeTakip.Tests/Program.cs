@@ -72,13 +72,15 @@ try
         }
         catch (SqliteException ex) when (ex.SqliteExtendedErrorCode == 2067) { engellendi = true; }
         Dogrula(engellendi, "Veritabanı da telefon tekilliğini korur");
-        Dogrula(db.Database.GetAppliedMigrations().Count() == 2, "Müşteri ve hizmet migration'ları veritabanında izlenir");
+        Dogrula(db.Database.GetAppliedMigrations().Count() == 3, "Müşteri, hizmet ve sipariş migration'ları izlenir");
     }
     service.Sil(musteri.Id);
     Dogrula(new MusteriService(testDb).Listele().All(m => m.Id != musteri.Id), "Silme yeni bağlantıda da kalıcıdır");
     Reddedilmeli(() => service.Sil(musteri.Id), "Silinmiş kayıt tekrar silinemez");
     Dogrula(service.Listele().Single().AdSoyad == "İpek Kaya", "Silme diğer müşteriyi etkilemez");
     HizmetChecks.Run(testKlasoru, Dogrula);
+    SiparisChecks.Run(testKlasoru, Dogrula);
+    BildirimTaslagiChecks.Run(Dogrula);
     ClayRenderingChecks.Run(Dogrula);
     NavigationChecks.Run(testKlasoru, Dogrula);
     UiPolishChecks.Run(testKlasoru, Dogrula);

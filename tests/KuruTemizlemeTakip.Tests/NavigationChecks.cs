@@ -27,11 +27,12 @@ internal static class NavigationChecks
     {
         var customers = new MusteriService(db);
         var services = new HizmetService(db);
+        var orders = new SiparisService(db);
         customers.VeritabaniniHazirla();
         customers.Kaydet(null, "Deneme Müşteri", "05320000001", "");
         services.Kaydet(null, "Deneme Hizmeti", HizmetBirimi.Parca, 125.50m);
         int initialWindows = Application.OpenForms.Count;
-        using var home = new TestAnaForm(customers, services)
+        using var home = new TestAnaForm(customers, services, orders)
         {
             ShowInTaskbar = false,
             StartPosition = FormStartPosition.Manual,
@@ -112,14 +113,53 @@ internal static class NavigationChecks
         Rectangle bounds = host.RectangleToClient(save.RectangleToScreen(save.ClientRectangle));
         dogrula(bounds.Top >= 0 && bounds.Bottom <= host.ClientSize.Height,
             "Küçük pencerede kaydet düğmesi doğrudan görünür");
+
+        var orderMenu = Find<ClayButton>(home, "siparislerMenuButton");
+        orderMenu.PerformClick();
+        Application.DoEvents();
+        var orderPage = Find<UserControl>(host, "siparislerView");
+        var input = Descendants(orderPage).ToArray();
+        var customerPicker = input.OfType<ComboBox>().Single(c => c.AccessibleName == "Müşteri");
+        var servicePicker = input.OfType<ComboBox>().Single(c => c.AccessibleName == "Hizmet");
+        var addLine = input.OfType<ClayButton>().Single(c => c.Text == "Ekle");
+        var saveOrder = input.OfType<ClayButton>().Single(c => c.Text == "Kaydet");
+        var orderGrid = Find<Control>(orderPage, "siparisTablosu");
+        dogrula(orderPage.Visible && !servicePage.Visible && customerPicker.Items.Count == 2
+            && servicePicker.Items.Count == 2 && home.AcceptButton == saveOrder,
+            "Sipariş sayfası müşteri ve aktif hizmetleri normal menüden yükler");
+        var actions = input.Where(c => c.Text is "Siparişi aç" or "Durumu ilerlet" or "Sil" or "AI mesaj taslağı")
+            .Where(c => c.Parent is FlowLayoutPanel).Append(saveOrder).Append(orderGrid);
+        dogrula(actions.All(c => c.Visible && c.Parent!.ClientRectangle.Contains(c.Bounds)),
+            "En küçük pencerede sipariş listesi ve temel eylemler kırpılmaz");
+        customerPicker.SelectedIndex = 0;
+        servicePicker.SelectedIndex = 0;
+        addLine.PerformClick();
+        var orderLines = input.OfType<ListBox>().Single();
+        int pickedCustomer = ((Musteri)customerPicker.SelectedItem!).Id;
+        homeMenu.PerformClick();
+        orderMenu.PerformClick();
+        dogrula(orderLines.Items.Count == 1 && (int)customerPicker.SelectedValue! == pickedCustomer,
+            "Sipariş taslağı sayfa geçişinde korunur");
+        saveOrder.PerformClick();
+        Application.DoEvents();
+        dogrula(orders.Listele().Single().MusteriId == pickedCustomer && orderLines.Items.Count == 0,
+            "Sipariş formu kalemi gerçek SQLite dosyasına kaydeder");
+        var filter = Find<TextBox>(orderPage, "siparisArama");
+        filter.Text = "Eşleşmeyen değer";
+        dogrula(input.Single(c => c.Text == "Durumu ilerlet").Enabled == false,
+            "Sipariş filtresinde sonuç yoksa durum eylemi kapatılır");
+        filter.Clear();
         home.Close();
-        dogrula(customerPage.IsDisposed && servicePage.IsDisposed
+        dogrula(customerPage.IsDisposed && servicePage.IsDisposed && orderPage.IsDisposed
             && Application.OpenForms.Count == initialWindows,
             "Ana pencere kapanınca tüm sayfalar da serbest bırakılır");
     }
 
-    private sealed class TestAnaForm(IMusteriService customers, IHizmetService services)
-        : AnaForm(customers, services)
+    private static IEnumerable<Control> Descendants(Control parent)
+        => parent.Controls.Cast<Control>().SelectMany(c => Descendants(c).Prepend(c));
+
+    private sealed class TestAnaForm(IMusteriService customers, IHizmetService services, ISiparisService orders)
+        : AnaForm(customers, services, orders)
     {
         public bool EnterKey() => ProcessDialogKey(Keys.Enter);
     }
