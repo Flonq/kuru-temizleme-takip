@@ -12,6 +12,9 @@ public class ClayButton : Button
     private bool _compact;
 
     [DefaultValue(false)]
+    public bool Navigation { get; set; }
+
+    [DefaultValue(false)]
     public bool Compact
     {
         get => _compact;
@@ -36,14 +39,15 @@ public class ClayButton : Button
         BackColor = ClayTheme.Surface;
         ForeColor = ClayTheme.Ink;
         Cursor = Cursors.Hand;
-        MinimumSize = new Size(150, 58);
+        MinimumSize = new Size(84, 36);
     }
 
     public override Size GetPreferredSize(Size proposedSize)
     {
         Size text = TextRenderer.MeasureText(Text, Font);
-        return new Size(Math.Max(MinimumSize.Width, text.Width + (Compact ? 32 : 48)),
-            Math.Max(MinimumSize.Height, text.Height + (Compact ? 20 : 34)));
+        float scale = DeviceDpi / 96F;
+        return new Size(Math.Max(MinimumSize.Width, text.Width + (int)(24 * scale)),
+            Math.Max(MinimumSize.Height, text.Height + (int)((Compact ? 14 : 18) * scale)));
     }
 
     protected override void OnMouseEnter(EventArgs e) { _hover = true; base.OnMouseEnter(e); Invalidate(); }
@@ -64,31 +68,29 @@ public class ClayButton : Button
         // Her kareyi baştan doldurmak siyah tamponu ve önceki kare izlerini önler.
         ClayTheme.PaintBackground(this, e.Graphics);
         float scale = DeviceDpi / 96F;
-        var body = new RectangleF(7 * scale, 4 * scale, Width - 19 * scale, Height - (Compact ? 14 : 19) * scale);
-        if (_pressed && Enabled) body.Offset(1 * scale, 2 * scale);
-        Color color = Tone switch
+        var body = new RectangleF(0.5F, 0.5F, Width - 1, Height - 1);
+        bool primary = Tone == ClayButtonTone.Primary;
+        bool danger = Tone == ClayButtonTone.Danger;
+        Color color = primary ? (Navigation ? ClayTheme.Selection : ClayTheme.Accent) : ClayTheme.Surface;
+        Color border = Navigation || primary ? color : ClayTheme.Line;
+        Color ink = primary ? (Navigation ? ClayTheme.Accent : Color.White) : danger ? ClayTheme.Danger : ClayTheme.Ink;
+        if (!Enabled)
         {
-            ClayButtonTone.Primary => ClayTheme.Lavender,
-            ClayButtonTone.Danger => ClayTheme.Peach,
-            _ => ClayTheme.Surface
-        };
-        if (!Enabled) color = ClayTheme.Mix(color, ClayTheme.Canvas, .6F);
-        else if (_hover) color = ClayTheme.Mix(color, Color.White, .16F);
-        ClayTheme.Raised(e.Graphics, body, color, 16 * scale, scale);
+            color = ClayTheme.Header;
+            ink = ClayTheme.Muted;
+            border = ClayTheme.Line;
+        }
+        else if (_hover || _pressed)
+        {
+            color = ClayTheme.Mix(color, primary && !Navigation ? Color.White : ClayTheme.Accent, _pressed ? .14F : .07F);
+        }
+        if (Focused && ShowFocusCues && Enabled) border = primary && !Navigation ? ClayTheme.Line : ClayTheme.Accent;
+        ClayTheme.SurfacePaint(e.Graphics, body, color, border, 6 * scale);
         var textBounds = Rectangle.Round(body);
         textBounds.Inflate(-(int)(10 * scale), 0);
         TextRenderer.DrawText(e.Graphics, Text, Font, textBounds,
-            Enabled ? ClayTheme.Ink : ClayTheme.Muted,
-            TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter
+            ink, (Navigation ? TextFormatFlags.Left : TextFormatFlags.HorizontalCenter) | TextFormatFlags.VerticalCenter
             | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis
             | TextFormatFlags.PreserveGraphicsClipping | TextFormatFlags.PreserveGraphicsTranslateTransform);
-        if (Focused && ShowFocusCues && Enabled)
-        {
-            var focus = body;
-            focus.Inflate(-3 * scale, -3 * scale);
-            using var path = ClayTheme.Rounded(focus, 13 * scale);
-            using var pen = new Pen(Color.FromArgb(170, ClayTheme.Accent), 1.5F * scale);
-            e.Graphics.DrawPath(pen, path);
-        }
     }
 }

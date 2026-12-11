@@ -6,7 +6,6 @@ namespace KuruTemizlemeTakip.UI;
 
 public class ClayComboBox : Control, IMessageFilter
 {
-    private static readonly Color InputColor = Color.FromArgb(239, 240, 250);
     private int _selectedIndex = -1;
     private int _highlightedIndex;
     private OptionsSurface? _options;
@@ -182,27 +181,15 @@ public class ClayComboBox : Control, IMessageFilter
     {
         ClayTheme.PaintBackground(this, e.Graphics);
         float scale = DeviceDpi / 96F;
-        var body = new RectangleF(scale, scale, Width - 3 * scale, Height - 3 * scale);
-        if (body.Width < 2 || body.Height < 2) return;
-        e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        using var path = ClayTheme.Rounded(body, 13 * scale);
-        using var fill = new SolidBrush(InputColor);
-        e.Graphics.FillPath(fill, path);
-        using var bevel = new LinearGradientBrush(body, Color.FromArgb(35, 118, 110, 157), Color.FromArgb(240, Color.White), 65F);
-        using var border = new Pen(bevel, 2 * scale);
-        e.Graphics.DrawPath(border, path);
-        if (Focused || Acik)
-        {
-            using var focus = new Pen(Color.FromArgb(165, ClayTheme.Accent), 1.5F * scale);
-            e.Graphics.DrawPath(focus, path);
-        }
+        ClayTheme.SurfacePaint(e.Graphics, new RectangleF(.5F, .5F, Width - 1, Height - 1),
+            ClayTheme.Surface, Focused || Acik ? ClayTheme.Accent : ClayTheme.Line, 5 * scale);
         TextRenderer.DrawText(e.Graphics, Text, Font,
-            new Rectangle((int)(16 * scale), 0, Math.Max(1, Width - (int)(60 * scale)), Height),
+            new Rectangle((int)(10 * scale), 0, Math.Max(1, Width - (int)(36 * scale)), Height),
             Enabled ? ClayTheme.Ink : ClayTheme.Muted,
             TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine
             | TextFormatFlags.EndEllipsis | TextFormatFlags.PreserveGraphicsClipping
             | TextFormatFlags.PreserveGraphicsTranslateTransform);
-        float x = Width - 24 * scale, y = Height / 2F;
+        float x = Width - 16 * scale, y = Height / 2F;
         float direction = Acik ? -1 : 1;
         using var arrow = new Pen(Enabled ? ClayTheme.Accent : ClayTheme.Muted, 2 * scale)
             { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round };
@@ -252,8 +239,8 @@ public class ClayComboBox : Control, IMessageFilter
                 var row = Row(i);
                 if (_owner._highlightedIndex == i)
                 {
-                    using var path = ClayTheme.Rounded(row, 10 * scale);
-                    using var fill = new SolidBrush(Color.FromArgb(226, 219, 248));
+                    using var path = ClayTheme.Rounded(row, 5 * scale);
+                    using var fill = new SolidBrush(ClayTheme.Selection);
                     e.Graphics.FillPath(fill, path);
                 }
                 var text = Rectangle.Round(row); text.Inflate(-(int)(12 * scale), 0);

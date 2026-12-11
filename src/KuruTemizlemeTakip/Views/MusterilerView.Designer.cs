@@ -18,7 +18,6 @@ partial class MusterilerView
         anaYerlesim = new TableLayoutPanel();
         bildirim = new ClayNotice();
         baslikLabel = new Label();
-        altBaslikLabel = new Label();
         listeCard = new ClayCard();
         editorGroup = new ClayCard();
         editorYerlesim = new ClayTableLayoutPanel();
@@ -54,52 +53,42 @@ partial class MusterilerView
         SuspendLayout();
 
         anaYerlesim.ColumnCount = 2;
-        anaYerlesim.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 380F));
         anaYerlesim.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        anaYerlesim.RowCount = 4;
-        anaYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        anaYerlesim.RowStyles.Add(new RowStyle(SizeType.Absolute, 80));
+        anaYerlesim.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 326F));
+        anaYerlesim.RowCount = 3;
+        anaYerlesim.RowStyles.Add(new RowStyle(SizeType.Absolute, 50));
+        anaYerlesim.RowStyles.Add(new RowStyle(SizeType.Absolute, 72));
         anaYerlesim.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        anaYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         anaYerlesim.Dock = DockStyle.Fill;
         anaYerlesim.BackColor = ClayTheme.Canvas;
         anaYerlesim.Name = "anaYerlesim";
-        anaYerlesim.Padding = new Padding(16);
+        anaYerlesim.Padding = new Padding(28, 22, 28, 24);
         anaYerlesim.Controls.Add(baslikLabel, 0, 0);
         anaYerlesim.SetColumnSpan(baslikLabel, 2);
-        anaYerlesim.Controls.Add(altBaslikLabel, 0, 1);
-        anaYerlesim.SetColumnSpan(altBaslikLabel, 2);
+        anaYerlesim.Controls.Add(durumLabel, 0, 1);
+        anaYerlesim.SetColumnSpan(durumLabel, 2);
         anaYerlesim.Controls.Add(bildirim, 0, 1);
         anaYerlesim.SetColumnSpan(bildirim, 2);
         bildirim.Dock = DockStyle.Fill;
-        anaYerlesim.Controls.Add(editorGroup, 0, 2);
-        anaYerlesim.Controls.Add(listeCard, 1, 2);
-        anaYerlesim.Controls.Add(durumLabel, 0, 3);
-        anaYerlesim.SetColumnSpan(durumLabel, 2);
+        anaYerlesim.Controls.Add(listeCard, 0, 2);
+        anaYerlesim.Controls.Add(editorGroup, 1, 2);
 
         baslikLabel.AutoSize = true;
         baslikLabel.Text = "Müşteriler";
-        baslikLabel.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+        baslikLabel.Font = ClayTheme.BaslikFontu;
         baslikLabel.ForeColor = ClayTheme.Ink;
-        baslikLabel.Margin = new Padding(10, 0, 0, 4);
-        altBaslikLabel.Text = "Müşteri bilgilerini düzenli tutun. Yeni kayıt ekleyin veya mevcut bir kaydı seçin.";
-        altBaslikLabel.AutoSize = false;
-        altBaslikLabel.Dock = DockStyle.Fill;
-        altBaslikLabel.ForeColor = ClayTheme.Muted;
-        altBaslikLabel.Margin = new Padding(8, 4, 0, 8);
+        baslikLabel.Margin = Padding.Empty;
 
         editorGroup.Text = "Yeni müşteri";
         editorGroup.Name = "editorGroup";
         editorGroup.Dock = DockStyle.Fill;
-        editorGroup.Padding = new Padding(22, 50, 22, 16);
-        editorGroup.Margin = new Padding(0, 0, 6, 0);
-        editorGroup.SurfaceColor = Color.FromArgb(237, 241, 253);
+        editorGroup.Padding = new Padding(16, 52, 16, 16);
+        editorGroup.Margin = new Padding(16, 0, 0, 0);
         editorGroup.Controls.Add(editorYerlesim);
         editorGroup.TabIndex = 0;
         listeCard.Dock = DockStyle.Fill;
         listeCard.Name = "listeCard";
-        listeCard.Text = "Müşteri listesi";
-        listeCard.Padding = new Padding(22, 50, 22, 16);
+        listeCard.Padding = new Padding(16);
         listeCard.Margin = new Padding(0);
         listeCard.TabIndex = 1;
         listeCard.Controls.Add(listeYerlesim);
@@ -112,9 +101,9 @@ partial class MusterilerView
         editorYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         editorYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         editorYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        editorYerlesim.RowStyles.Add(new RowStyle(SizeType.Absolute, 109));
+        editorYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         editorYerlesim.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        editorYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        editorYerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         editorYerlesim.Dock = DockStyle.Fill;
         editorYerlesim.BackColor = Color.Transparent;
         editorYerlesim.Controls.Add(adLabel, 0, 0);
@@ -167,7 +156,7 @@ partial class MusterilerView
         editorDugmeler.Controls.Add(kaydetButton);
         editorDugmeler.Controls.Add(yeniButton);
         kaydetButton.AutoSize = true;
-        kaydetButton.MinimumSize = new Size(170, 44);
+        kaydetButton.MinimumSize = new Size(108, 36);
         kaydetButton.Compact = true;
         kaydetButton.Name = "kaydetButton";
         kaydetButton.Text = "Müşteriyi ekle";
@@ -177,7 +166,7 @@ partial class MusterilerView
         kaydetButton.TabIndex = 0;
         kaydetButton.Click += KaydetButton_Click;
         yeniButton.AutoSize = true;
-        yeniButton.MinimumSize = new Size(120, 44);
+        yeniButton.MinimumSize = new Size(84, 36);
         yeniButton.Compact = true;
         yeniButton.Name = "yeniButton";
         yeniButton.Text = "Temizle";
@@ -206,7 +195,6 @@ partial class MusterilerView
         aramaLabel.BackColor = Color.Transparent;
         aramaTextBox.Name = "aramaTextBox";
         aramaTextBox.Dock = DockStyle.Fill;
-        aramaTextBox.PlaceholderText = "Aramak için yazın...";
         aramaTextBox.Margin = new Padding(0, 2, 0, 8);
         aramaTextBox.MaxLength = 100;
         aramaTextBox.Enabled = false;
@@ -253,7 +241,7 @@ partial class MusterilerView
         listeDugmeler.Controls.Add(silButton);
         duzenleButton.Name = "duzenleButton";
         duzenleButton.AutoSize = true;
-        duzenleButton.MinimumSize = new Size(180, 44);
+        duzenleButton.MinimumSize = new Size(124, 36);
         duzenleButton.Compact = true;
         duzenleButton.Text = "Seçileni düzenle";
         duzenleButton.Enabled = false;
@@ -261,7 +249,7 @@ partial class MusterilerView
         duzenleButton.Click += DuzenleButton_Click;
         silButton.Name = "silButton";
         silButton.AutoSize = true;
-        silButton.MinimumSize = new Size(150, 44);
+        silButton.MinimumSize = new Size(90, 36);
         silButton.Compact = true;
         silButton.Tone = ClayButtonTone.Danger;
         silButton.Text = "Seçileni sil";
@@ -269,10 +257,11 @@ partial class MusterilerView
         silButton.TabIndex = 1;
         silButton.Click += SilButton_Click;
 
-        durumLabel.AutoSize = true;
+        durumLabel.Dock = DockStyle.Fill;
+        durumLabel.TextAlign = ContentAlignment.TopLeft;
         durumLabel.Name = "durumLabel";
         durumLabel.Text = "Müşteri kayıtları hazırlanıyor...";
-        durumLabel.Margin = new Padding(12, 12, 0, 0);
+        durumLabel.Margin = new Padding(0, 1, 0, 0);
         durumLabel.ForeColor = ClayTheme.Muted;
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
@@ -326,6 +315,5 @@ partial class MusterilerView
     private ClayButton duzenleButton;
     private ClayButton silButton;
     private Label durumLabel;
-    private Label altBaslikLabel;
     private ClayCard listeCard;
 }

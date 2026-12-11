@@ -22,7 +22,7 @@ public partial class HizmetlerView : UserControl
     {
         InitializeComponent();
         _service = service;
-        bildirim.DurumDegisti += (_, _) => altBaslikLabel.Visible = !bildirim.Acik;
+        bildirim.DurumDegisti += (_, _) => durumLabel.Visible = !bildirim.Acik;
         birimComboBox.Items.AddRange([new BirimSecenegi(HizmetBirimi.Parca, "Parça"),
             new BirimSecenegi(HizmetBirimi.Kilogram, "Kilogram")]);
         birimComboBox.SelectedIndex = 0;

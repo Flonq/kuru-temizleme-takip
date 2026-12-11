@@ -34,7 +34,7 @@ internal static class ScreenFitChecks
 
     private static void RunOnUiThread(string db, Action<bool, string> check)
     {
-        using var home = new AnaForm(new MusteriService(db), new HizmetService(db))
+        using var home = new AnaForm(new MusteriService(db), new HizmetService(db), new SiparisService(db))
         {
             ShowInTaskbar = false, StartPosition = FormStartPosition.Manual, Location = new Point(-20000, -20000)
         };

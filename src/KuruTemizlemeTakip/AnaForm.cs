@@ -1,4 +1,5 @@
 using KuruTemizlemeTakip.Data;
+using KuruTemizlemeTakip.Models;
 using KuruTemizlemeTakip.Services;
 using KuruTemizlemeTakip.UI;
 using KuruTemizlemeTakip.Views;
@@ -24,11 +25,24 @@ public partial class AnaForm : Form
         _musteriService = musteriService;
         _hizmetService = hizmetService;
         _siparisService = siparisService ?? new SiparisService(UygulamaDosyalari.VeritabaniYolu);
-        AnaSayfaButton_Click(this, EventArgs.Empty);
+        Load += SiparislerButton_Click;
     }
 
     private void AnaSayfaButton_Click(object? sender, EventArgs e)
-        => SayfayiGoster(anaYerlesim, anaSayfaMenuButton);
+    {
+        SayfayiGoster(anaYerlesim, anaSayfaMenuButton);
+        try
+        {
+            var sayilar = _siparisService.Listele().CountBy(s => s.Durum).ToDictionary();
+            for (int i = 0; i < ozetDegerleri.Length; i++)
+                ozetDegerleri[i].Text = sayilar.GetValueOrDefault((SiparisDurumu)(i + 1)).ToString();
+        }
+        catch (Exception ex)
+        {
+            UygulamaDosyalari.HatayiKaydet(ex);
+            foreach (Label deger in ozetDegerleri) deger.Text = "—";
+        }
+    }
 
     private void MusterilerButton_Click(object? sender, EventArgs e)
     {

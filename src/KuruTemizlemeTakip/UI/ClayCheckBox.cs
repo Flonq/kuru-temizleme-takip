@@ -28,10 +28,10 @@ public class ClayCheckBox : CheckBox
         float scale = DeviceDpi / 96F;
         var box = new RectangleF(3 * scale, (Height - 20 * scale) / 2, 20 * scale, 20 * scale);
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        using var path = ClayTheme.Rounded(box, 6 * scale);
-        using var fill = new SolidBrush(Checked ? ClayTheme.Lavender : ClayTheme.Surface);
+        using var path = ClayTheme.Rounded(box, 4 * scale);
+        using var fill = new SolidBrush(Checked ? ClayTheme.Selection : ClayTheme.Surface);
         e.Graphics.FillPath(fill, path);
-        using var border = new Pen(Focused && ShowFocusCues ? ClayTheme.Accent : Color.FromArgb(190, 187, 211), 1.5F * scale);
+        using var border = new Pen(Focused && ShowFocusCues ? ClayTheme.Accent : ClayTheme.Line, 1.5F * scale);
         e.Graphics.DrawPath(border, path);
         if (Checked)
         {

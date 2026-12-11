@@ -12,9 +12,9 @@
 |---|---|---|
 | Müşteri | Demo müşteri ekleyin ve adla arayın. Aynı telefonu farklı biçimde bir kez daha kaydetmeyi deneyin. | Müşteri listelenir ve yinelenen telefon için sayfa içinde uyarı çıkar. |
 | Hizmet | Gömlek ütülemeyi 85 TL/adet, yıkamayı 120 TL/kg olarak kaydedin. | Fiyat ve birimler katalogda görünür. |
-| Sipariş | Aynı müşteriye 2 adet ütü ve 1,25 kg yıkama ekleyip kaydedin. | Toplam 320 TL ve ilk durum Alındı görünür. |
-| Durum | Siparişi açın. Durumu Temizleniyor ve ardından Hazır yapın. | Liste ve durum filtresi yeni durumu yansıtır. |
-| Yapay zekâ | Hazır siparişte **AI mesaj taslağı** düğmesine basın. | Yerel model düzenlenebilir Türkçe müşteri mesajı üretir. |
+| Sipariş | **Yeni sipariş** ile formu açın. Aynı müşteriye 2 adet ütü ve 1,25 kg yıkama ekleyip kaydedin. | Toplam 320 TL ve ilk durum Alındı görünür. |
+| Durum | Listeden siparişi seçin. Sağ panelde **Temizliğe al** ve **Hazır işaretle** düğmelerini kullanın. | Liste ve detay paneli yeni durumu yansıtır. |
+| Yapay zekâ | Hazır siparişin detayında **Mesaj taslağı** düğmesine basın. | Yerel model düzenlenebilir Türkçe müşteri mesajı üretir. |
 | Kalıcılık | Uygulamayı kapatıp açın. Siparişi bulup teslim edildi durumuna geçirin. | Kayıt dosyada korunur ve teslim sonrası ayrıntılar okunabilir. |
 
 ## Teknik anlatım

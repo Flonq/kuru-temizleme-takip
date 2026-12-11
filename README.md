@@ -36,10 +36,10 @@ yapay zekâ ile müşteri bilgilendirme taslağı üreten bir masaüstü uygulam
 1. `KuruTemizlemeTakip.sln` dosyasını açın.
 2. Çözümün yüklenmesini bekleyin.
 3. `F5` tuşuna basın veya yeşil Başlat düğmesini kullanın.
-4. **Müşteriler** ve **Hizmetler ve fiyatlar** sayfalarından birer demo kaydı oluşturun.
-5. **Siparişler** sayfasında müşteri, planlanan tarih, hizmet ve miktarı seçin.
+4. Sol menüdeki **Müşteriler** ve **Hizmetler** sayfalarından birer demo kaydı oluşturun.
+5. **Siparişler → Yeni sipariş** ile formu açın. Müşteri, planlanan tarih, hizmet ve miktarı seçin.
    **Ekle** ile kalemi siparişe katın ve **Kaydet** ile tamamlayın.
-6. Listeden siparişi açın, **Durumu ilerlet** ile iş akışını deneyin.
+6. Listeden sipariş seçin. Sağ panelde **Temizliğe al**, **Hazır işaretle** ve **Teslim et** işlemlerini deneyin.
 
 ## Komut satırı
 
@@ -57,7 +57,7 @@ dotnet run --project src/KuruTemizlemeTakip/KuruTemizlemeTakip.csproj
    Tek bir sohbet modeli listeleniyorsa uygulama onu otomatik seçer.
    Birden çok model varsa `KURU_TEMIZLEME_AI_MODEL` ortam değişkenini
    LM Studio'daki model kimliğine ayarlayın ve uygulamayı yeniden başlatın.
-3. Sipariş listesinden bir kayıt seçip **AI mesaj taslağı** düğmesine basın.
+3. Sipariş listesinden bir kayıt seçip sağ paneldeki **Mesaj taslağı** düğmesine basın.
    Taslağı ekranda düzenleyebilir ve panoya kopyalayabilirsiniz.
 
 Uygulama yerel modele sipariş numarası, durum ve planlanan teslim tarihini gönderir.
@@ -88,7 +88,7 @@ Telefonlar Türkiye numarası olarak, başında sıfır bulunan 11 rakamla sakla
 Bu ilk sürümde her telefon bir müşteriye aittir.
 Beklenmeyen hatalar aynı klasörde `hatalar.log` dosyasına kaydedilir.
 
-Hizmetler **Hizmetler ve fiyatlar** ekranından yönetilir. Fiyatlar `125,50` veya `125.50`
+Hizmetler **Hizmetler** ekranından yönetilir. Fiyatlar `125,50` veya `125.50`
 biçiminde, binlik ayırıcı olmadan girilir; veritabanında kuruş olarak tam sayıyla tutulur.
 Aynı ad ve birimle iki hizmet oluşturulamaz. Kullanılmayan hizmetler pasife alınır;
 aktif hizmet filtresi bu kayıtları gizler. Fiyat düzenlemek aktiflik durumunu değiştirmez.
@@ -100,20 +100,13 @@ değişiklik ve silme yalnızca açık siparişlere uygulanır.
 
 ## Tasarım
 
-`UI/` klasöründeki ortak bileşenler, Windows Forms üzerinde çizilen claymorphism görünümünü sağlar:
+Uygulama **Siparişler** ile açılır. Sağ panel, sipariş seçildiğinde ayrıntıları ve ilgili
+eylemleri gösterir. **Yeni sipariş** bu alanda kayıt formunu açar. Müşteri ve hizmet
+sayfalarında liste sol, kayıt alanı sağ taraftadır.
 
-- `ClayTheme`: renk paleti, yuvarlatılmış çizim yolları, gölge ve hacim çizimi.
-- `ClayCard`: içerik kartları.
-- `ClayButton`: fare, klavye odağı, basılma ve devre dışı durumları bulunan düğmeler.
-- `ClayTextBox`: yerel metin kutusunu saran yuvarlatılmış giriş alanları.
-- `ClayComboBox`: aynı pencere içinde çizilen, klavyeyle de kullanılan parça/kilogram listesi.
-- `ClayCheckBox`: aktif hizmet filtresi için pastel seçim kutusu.
-- `ClayNotice`: açıklama satırının yerini alan kompakt uyarı ve silme onayı alanı; sayfayı büyütmez.
-- `ClayDataGridView`: müşteri tablosu ve boş sonuç mesajı.
-- `ClayMark`: ana ekranda pencereyle ölçeklenen askı çizimi.
-
-Arayüz DPI ölçeğine göre boyutlanır. Kayıt iş mantığı ve veritabanı modeli tasarımdan ayrıdır.
-DevExpress sipariş tablosu aynı pastel renk paletini kullanır. Tasarım kararları `docs/DERS_03.md` içindedir.
+`UI/` klasöründeki ortak bileşenler düz yüzeyleri, ince sınırları, klavye odağını ve
+satır içi durum görünümlerini yönetir. Arayüz Windows DPI ölçeğine göre boyutlanır.
+Güncel kurallar `docs/TASARIM_KURALLARI.md` içindedir.
 
 ## Otomatik kontroller
 

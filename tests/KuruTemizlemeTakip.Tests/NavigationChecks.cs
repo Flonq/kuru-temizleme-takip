@@ -44,8 +44,11 @@ internal static class NavigationChecks
         var homeMenu = Find<ClayButton>(home, "anaSayfaMenuButton");
         var customerMenu = Find<ClayButton>(home, "musterilerMenuButton");
         var serviceMenu = Find<ClayButton>(home, "hizmetlerMenuButton");
-        dogrula(homeMenu.Tone == ClayButtonTone.Primary && host.Controls.Count == 1,
-            "Başlangıçta yalnızca ana sayfa hazırlanır");
+        var orderMenu = Find<ClayButton>(home, "siparislerMenuButton");
+        var orderPage = Find<UserControl>(host, "siparislerView");
+        dogrula(orderMenu.Tone == ClayButtonTone.Primary && orderPage.Visible &&
+            !Find<ClayCard>(orderPage, "siparisFormu").Visible && home.AcceptButton is null,
+            "Başlangıçta sipariş listesi tam genişlikte açılır");
 
         customerMenu.PerformClick();
         Application.DoEvents();
@@ -55,7 +58,7 @@ internal static class NavigationChecks
             && Application.OpenForms.Count == initialWindows + 1,
             "Müşteri sayfası kayıtları yükleyerek aynı pencerede açılır");
         dogrula(customerMenu.Tone == ClayButtonTone.Primary && homeMenu.Tone == ClayButtonTone.Neutral,
-            "Üst menü açık sayfayı vurgular");
+            "Sol menü açık sayfayı vurgular");
         var name = Find<ClayTextBox>(customerPage, "adSoyadTextBox");
         var phone = Find<ClayTextBox>(customerPage, "telefonTextBox");
         name.Text = "Yeni Deneme";
@@ -101,7 +104,7 @@ internal static class NavigationChecks
             customerMenu.PerformClick();
             serviceMenu.PerformClick();
         }
-        dogrula(host.Controls.Count == 3 && Application.OpenForms.Count == initialWindows + 1,
+        dogrula(host.Controls.Count == 4 && Application.OpenForms.Count == initialWindows + 1,
             "Tekrarlanan geçişler yeni sayfa veya pencere biriktirmez");
         home.Size = home.MinimumSize;
         Application.DoEvents();
@@ -114,22 +117,22 @@ internal static class NavigationChecks
         dogrula(bounds.Top >= 0 && bounds.Bottom <= host.ClientSize.Height,
             "Küçük pencerede kaydet düğmesi doğrudan görünür");
 
-        var orderMenu = Find<ClayButton>(home, "siparislerMenuButton");
         orderMenu.PerformClick();
         Application.DoEvents();
-        var orderPage = Find<UserControl>(host, "siparislerView");
-        var input = Descendants(orderPage).ToArray();
+        var newOrder = Find<ClayButton>(orderPage, "yeniSiparisButton");
+        newOrder.PerformClick();
+        Application.DoEvents();
+        var orderForm = Find<ClayCard>(orderPage, "siparisFormu");
+        var input = Descendants(orderForm).ToArray();
         var customerPicker = input.OfType<ComboBox>().Single(c => c.AccessibleName == "Müşteri");
         var servicePicker = input.OfType<ComboBox>().Single(c => c.AccessibleName == "Hizmet");
         var addLine = input.OfType<ClayButton>().Single(c => c.Text == "Ekle");
         var saveOrder = input.OfType<ClayButton>().Single(c => c.Text == "Kaydet");
         var orderGrid = Find<Control>(orderPage, "siparisTablosu");
-        dogrula(orderPage.Visible && !servicePage.Visible && customerPicker.Items.Count == 2
+        dogrula(orderForm.Visible && !servicePage.Visible && customerPicker.Items.Count == 2
             && servicePicker.Items.Count == 2 && home.AcceptButton == saveOrder,
-            "Sipariş sayfası müşteri ve aktif hizmetleri normal menüden yükler");
-        var actions = input.Where(c => c.Text is "Siparişi aç" or "Durumu ilerlet" or "Sil" or "AI mesaj taslağı")
-            .Where(c => c.Parent is FlowLayoutPanel).Append(saveOrder).Append(orderGrid);
-        dogrula(actions.All(c => c.Visible && c.Parent!.ClientRectangle.Contains(c.Bounds)),
+            "Yeni sipariş formu müşteri ve aktif hizmetleri sağ panelde yükler");
+        dogrula(new Control[] { orderForm, orderGrid, saveOrder, newOrder }.All(c => Fits(c, host)),
             "En küçük pencerede sipariş listesi ve temel eylemler kırpılmaz");
         customerPicker.SelectedIndex = 0;
         servicePicker.SelectedIndex = 0;
@@ -144,10 +147,15 @@ internal static class NavigationChecks
         Application.DoEvents();
         dogrula(orders.Listele().Single().MusteriId == pickedCustomer && orderLines.Items.Count == 0,
             "Sipariş formu kalemi gerçek SQLite dosyasına kaydeder");
-        var filter = Find<TextBox>(orderPage, "siparisArama");
+        var detail = Find<ClayCard>(orderPage, "siparisDetayi");
+        var advance = Find<Control>(detail, "siparisDurumButton");
+        dogrula(detail.Visible && !orderForm.Visible && home.AcceptButton is null &&
+            Descendants(detail).OfType<ListBox>().Single().Items.Count == 1 && Fits(advance, host),
+            "Kayıt sonrası kalemler ve durum eylemi sipariş detayında görünür");
+        var filter = Find<ClayTextBox>(orderPage, "siparisArama");
         filter.Text = "Eşleşmeyen değer";
-        dogrula(input.Single(c => c.Text == "Durumu ilerlet").Enabled == false,
-            "Sipariş filtresinde sonuç yoksa durum eylemi kapatılır");
+        dogrula(!detail.Visible && !advance.Enabled,
+            "Filtre seçili siparişi gizlediğinde liste yeniden tam genişlikte görünür");
         filter.Clear();
         home.Close();
         dogrula(customerPage.IsDisposed && servicePage.IsDisposed && orderPage.IsDisposed
@@ -157,6 +165,16 @@ internal static class NavigationChecks
 
     private static IEnumerable<Control> Descendants(Control parent)
         => parent.Controls.Cast<Control>().SelectMany(c => Descendants(c).Prepend(c));
+
+    private static bool Fits(Control control, Control viewport)
+    {
+        if (!control.Visible || control.Width <= 0 || control.Height <= 0) return false;
+        for (Control? item = control; item != viewport; item = item.Parent)
+        {
+            if (item?.Parent is not { } parent || !parent.ClientRectangle.Contains(item.Bounds)) return false;
+        }
+        return true;
+    }
 
     private sealed class TestAnaForm(IMusteriService customers, IHizmetService services, ISiparisService orders)
         : AnaForm(customers, services, orders)
