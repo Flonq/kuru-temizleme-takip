@@ -9,42 +9,38 @@ Repo geliştirme sırasında Private olarak tutulur. Ders tesliminde hocaya eri�
 Hedef: müşterileri, hizmetleri ve siparişlerin teslim sürecini izleyen;
 yapay zekâ ile müşteri bilgilendirme taslağı üreten bir masaüstü uygulaması.
 
-## Şu an çalışan bölüm
+## Uygulama özellikleri
 
-- C# ve .NET 10 ile Windows Forms proje iskeleti.
-- Tek ana pencere içinde Ana sayfa, Müşteriler ve Hizmetler menüleriyle geçiş.
-- Sayfa geçişlerinde korunan giriş taslakları ve arama koşulları.
-- Müşteri ekleme, listeleme, Türkçe ad veya telefonla arama, düzenleme ve onayla silme.
-- SQLite ve Entity Framework Core 10.0.13 ile kalıcı kayıtlar.
-- İlk veritabanı migration'ı; ileride tablo eklerken mevcut veriler korunarak şema değiştirilebilir.
-- Ad, telefon ve açıklama doğrulaması; aynı telefonla çift kayıt engeli.
-- Gerçek SQLite dosyasında çalışan 25 veri bütünlüğü kontrolü.
-- Düğme arka planı, iç paneller ve kısmi yeniden çizim için 7 çizim kontrolü.
-- Hizmet kataloğu: ad, parça/kilogram birimi, fiyat düzenleme, arama ve aktif/pasif yönetimi.
-- Hizmet fiyatları tam sayı kuruş olarak saklanır; ikinci migration mevcut müşterileri korur.
-- Veritabanı, çizim, sayfa geçişleri ve bildirimler için toplam 114 otomatik kontrol.
-- Ana pencere ve müşteri ekranında claymorphism tasarımı: pastel renkler,
-  yuvarlatılmış kartlar, yumuşak gölgeler ve kabarık düğmeler.
-
-Bu öğrenme aşamasında standart Windows Forms kontrolleri kullanılıyor.
-Teslim sürümüne DevExpress ve gerçek yapay zekâ entegrasyonu eklenecek.
-Sipariş kayıtları sonraki geliştirme aşamasıdır.
+- Müşteri kaydı, Türkçe ad veya telefonla arama, düzenleme ve onayla silme.
+- Parça veya kilogram üzerinden fiyatlandırılan hizmet kataloğu ve aktiflik yönetimi.
+- Birden fazla hizmet içeren siparişler, otomatik ücret hesabı ve planlanan teslim tarihi.
+- Sipariş listesinde durum ve müşteri filtresi. Durum akışı Alındı → Temizleniyor → Hazır → Teslim edildi.
+- Sipariş kaydedilirken hizmet adı, birim ve fiyatın kalemlerde saklanması.
+- Sipariş listesindeki DevExpress `GridControl` ve `SimpleButton` bileşenleri.
+- LM Studio'da çalışan sohbet modeliyle düzenlenebilir Türkçe müşteri mesajı taslağı.
+- SQLite ve Entity Framework Core 10.0.13 ile kalıcı kayıtlar ve sürümlü veritabanı şeması.
 
 ## Gereksinimler
 
 - Windows.
 - Visual Studio Community 2026, .NET masaüstü geliştirme iş yükü.
 - .NET 10 SDK.
-- İlk NuGet paket geri yüklemesi için internet bağlantısı. Müşteri işlemleri çevrimdışı çalışır.
+- DevExpress WinForms 26.1.6 ve geçerli deneme veya ürün lisansı.
+  Unified Installer veya NuGet üzerinde kullanılabilen lisans kurulum adımları için
+  [DevExpress kurulum belgesine](https://docs.devexpress.com/GeneralInformation/116042/installation/install-products) bakın.
+- İlk NuGet paket geri yüklemesi için internet veya yerel paket kaynağı.
+- Yapay zekâ demosu için LM Studio ve yerel bir sohbet modeli.
 
 ## Visual Studio ile çalıştırma
 
 1. `KuruTemizlemeTakip.sln` dosyasını açın.
 2. Çözümün yüklenmesini bekleyin.
-3. `F5` tuşuna basın veya yeşil Başlat düğmesini kullanın.
-4. Üstteki **Müşteriler** menüsüne basın.
-5. Ad soyad ve telefon yazarak **Müşteriyi ekle** düğmesini deneyin.
-6. Pencereyi kapatarak veya Visual Studio'da `Shift+F5` ile çalışmayı durdurun.
+3. `F5` tuşuna basın veya yeşil Başlat düğmesini kullanın. Uygulama **Ana sayfa** ile açılır.
+4. Sol menüdeki **Müşteriler** ve **Hizmetler** sayfalarından birer demo kaydı oluşturun.
+5. Sol menüden **Ana sayfa**ya dönüp **Yeni sipariş** düğmesiyle formu açın.
+   Müşteri, planlanan teslim tarihi, hizmet ve miktarı seçin. **Ekle** ile kalemi siparişe
+   katın ve **Kaydet** ile tamamlayın.
+6. Listeden sipariş seçin. Sağ panelde **Temizliğe al**, **Hazır işaretle** ve **Teslim et** işlemlerini deneyin.
 
 ## Komut satırı
 
@@ -55,9 +51,38 @@ dotnet build KuruTemizlemeTakip.sln
 dotnet run --project src/KuruTemizlemeTakip/KuruTemizlemeTakip.csproj
 ```
 
+### Yerel yapay zekâ
+
+1. LM Studio'da Türkçe yanıt üretebilen bir sohbet modeli yükleyin.
+2. Developer bölümünde sunucuyu `127.0.0.1:1234` adresinde başlatın.
+   Tek bir sohbet modeli listeleniyorsa uygulama onu otomatik seçer.
+   Birden çok model varsa `KURU_TEMIZLEME_AI_MODEL` ortam değişkenini
+   LM Studio'daki model kimliğine ayarlayın ve uygulamayı yeniden başlatın.
+3. Sipariş listesinden bir kayıt seçip sağ paneldeki **Mesaj taslağı** düğmesine basın.
+   Taslağı ekranda düzenleyin ve **Kopyala** düğmesiyle panoya alın.
+
+Uygulama yerel modele sipariş numarası, durum ve planlanan teslim tarihini gönderir.
+Müşteri adı, telefon ve not alanı model isteğine eklenmez. Mesajı kullanıcı manuel iletir.
+14 Aralık 2026 tarihli canlı WinForms denemesinde `google/gemma-4-e4b` modeli **Hazır** ve
+**Temizleniyor** durumları için Türkçe taslak üretti. Temizleniyor taslağında planlanan teslim
+tarihi doğru gösterildi. Düzenlenen Hazır taslağı **Kopyala** ile panoya birebir aktarıldı.
+**Alındı** ve **Teslim edildi** durumlarında canlı taslak denemesi yapılmadı.
+
+[LM Studio API belgesi](https://lmstudio.ai/docs/developer/openai-compat)
+
+### DevExpress paketleri çevrimdışı olduğunda
+
+DevExpress'siz geliştirme derlemesi, SQLite ve ekran akışlarını çevrimdışı doğrulamak içindir.
+Föyün arayüz koşulu için varsayılan, DevExpress etkin derlemeyi kullanın.
+
+```powershell
+dotnet run -p:DevExpressEtkin=false --project src/KuruTemizlemeTakip
+dotnet run -p:DevExpressEtkin=false --project tests/KuruTemizlemeTakip.Tests
+```
+
 ## Veri saklama
 
-Müşteri ekranı ilk açıldığında veritabanı otomatik hazırlanır:
+Uygulama açılırken Ana sayfadaki sipariş özeti için veritabanı otomatik hazırlanır.
 
 ```text
 %LOCALAPPDATA%\KuruTemizlemeTakip\takip.db
@@ -65,31 +90,39 @@ Müşteri ekranı ilk açıldığında veritabanı otomatik hazırlanır:
 
 Kayıtlar uygulama kapanınca ve proje yeniden derlenince korunur.
 Telefonlar Türkiye numarası olarak, başında sıfır bulunan 11 rakamla saklanır.
+Uluslararası girişte +90 biçimi kullanılır. Baştaki 0 ve ülke kodu çıkarıldığında
+10 rakamın tamamı aynı olan numaralar yeni kayıt ve güncellemelerde reddedilir.
 Örneğin `0532 123 45 67`, `5321234567` ve `+90 532 123 45 67` aynı numaradır.
 Bu ilk sürümde her telefon bir müşteriye aittir.
+Müşteri ve hizmet tablolarındaki **Sıra** sütunu görünür satırları 1'den başlatır.
+Sipariş numaraları kayıtların kalıcı referansıdır.
 Beklenmeyen hatalar aynı klasörde `hatalar.log` dosyasına kaydedilir.
 
-Hizmetler **Hizmetler ve fiyatlar** ekranından yönetilir. Fiyatlar `125,50` veya `125.50`
+Hizmetler **Hizmetler** ekranından yönetilir. Fiyatlar `125,50` veya `125.50`
 biçiminde, binlik ayırıcı olmadan girilir; veritabanında kuruş olarak tam sayıyla tutulur.
 Aynı ad ve birimle iki hizmet oluşturulamaz. Kullanılmayan hizmetler pasife alınır;
 aktif hizmet filtresi bu kayıtları gizler. Fiyat düzenlemek aktiflik durumunu değiştirmez.
 
+Sipariş kalemlerinde miktar binlik ölçekle, fiyat kuruş üzerinden tam sayı olarak saklanır.
+Kalem tutarı iki ondalığa yuvarlanır, sipariş toplamı bu tutarlardan hesaplanır. Müşterinin
+sipariş geçmişi varsa müşteri silinemez. Teslim edilen sipariş ayrıntıları okunabilir,
+değişiklik ve silme yalnızca açık siparişlere uygulanır.
+
 ## Tasarım
 
-`UI/` klasöründeki ortak bileşenler, Windows Forms üzerinde çizilen claymorphism görünümünü sağlar:
+Uygulama **Ana sayfa** ile açılır. Özet kartları **Alındı**, **Temizleniyor**, **Hazır** ve
+**Teslim edildi** durumlarındaki sipariş sayılarını gösterir. Ana sayfaya dönüldüğünde
+sayılar yenilenir. **Yeni sipariş** Siparişler sayfasındaki kayıt formunu, **Siparişleri gör**
+sipariş listesini açar. Sol menüden Müşteriler ve Hizmetler sayfalarına da geçilebilir.
+Siparişler sayfasında bir kayıt seçildiğinde sağ panel ayrıntıları ve ilgili eylemleri gösterir.
+Müşteri ve hizmet sayfalarında liste sol, kayıt alanı sağ taraftadır.
 
-- `ClayTheme`: renk paleti, yuvarlatılmış çizim yolları, gölge ve hacim çizimi.
-- `ClayCard`: içerik kartları.
-- `ClayButton`: fare, klavye odağı, basılma ve devre dışı durumları bulunan düğmeler.
-- `ClayTextBox`: yerel metin kutusunu saran yuvarlatılmış giriş alanları.
-- `ClayComboBox`: aynı pencere içinde çizilen, klavyeyle de kullanılan parça/kilogram listesi.
-- `ClayCheckBox`: aktif hizmet filtresi için pastel seçim kutusu.
-- `ClayNotice`: açıklama satırının yerini alan kompakt uyarı ve silme onayı alanı; sayfayı büyütmez.
-- `ClayDataGridView`: müşteri tablosu ve boş sonuç mesajı.
-- `ClayMark`: ana ekranda pencereyle ölçeklenen askı çizimi.
+Tam ekrana geçmek veya önceki pencere boyutuna ve konumuna dönmek için `F11` tuşunu
+ya da başlık çubuğundaki **Tam ekran** / **Pencereye dön** düğmesini kullanın.
 
-Arayüz DPI ölçeğine göre boyutlanır. Kayıt iş mantığı ve veritabanı modeli tasarımdan ayrıdır.
-DevExpress entegrasyonunda da bu görsel dil korunacak. Tasarım kararları `docs/DERS_03.md` içindedir.
+`UI/` klasöründeki ortak bileşenler düz yüzeyleri, ince sınırları, klavye odağını ve
+satır içi durum görünümlerini yönetir. Arayüz Windows DPI ölçeğine göre boyutlanır.
+Güncel kurallar `docs/TASARIM_KURALLARI.md` içindedir.
 
 ## Otomatik kontroller
 
@@ -107,6 +140,9 @@ Hizmet kontrolleri fiyat hassasiyetini, doğrulamayı, ad/birim tekilliğini, ak
 ve ilk şemadan ikinci şemaya geçerken müşteri verilerinin korunmasını kapsar.
 Sayfa geçişleri, taslakların korunması, Enter ile kayıt, küçük pencerede ekrana sığma
 ve ana pencere kapanınca sayfaların serbest bırakılması ayrıca kontrol edilir.
+Sipariş kontrolleri çok kalemli kayıt, yuvarlama, eski fiyatı koruma, durum geçişi ve silmeyi
+kapsar. Yapay zekâ istemcisinin istek ve yanıtı yerel model API'sini temsil eden deneme
+yanıtıyla kontrol edilir.
 
 ## Dosyalar
 
@@ -121,6 +157,9 @@ ve ana pencere kapanınca sayfaların serbest bırakılması ayrıca kontrol edi
 - `docs/DERS_02.md`: müşteri ekranını deneme adımları ve OOP açıklamaları.
 - `Models/Hizmet.cs`: hizmet modeli ve fiyatlandırma birimi.
 - `Views/HizmetlerView.cs`: hizmet ve fiyat yönetimi ekranı.
+- `Models/Siparis.cs` ve `Models/SiparisKalemi.cs`: sipariş, durum kuralları ve fiyat bilgileri.
+- `Views/SiparislerView.cs`: sipariş formu, arama/filtreleme ve mesaj taslağı.
+- `Services/BildirimTaslagiService.cs`: LM Studio'ya bağlanan yapay zekâ istemcisi.
 - `docs/DERS_04.md`: hizmet ekleme, düzenleme ve aktiflik denemeleri.
 - `docs/DERS_05.md`: Git, GitHub, commit ve push akışı.
 - `docs/DERS_06.md`: tek pencere içinde sayfa geçişlerini deneme ve UserControl açıklaması.
@@ -143,30 +182,37 @@ Normal ve minimum pencere boyutlarının görüntüleri uygulama kontrollerinden
 Yeni giriş alanları ve düğmelerle ekleme, arama ve güncelleme, ayrı bir deneme veritabanında kontrol edildi.
 Önizlemelerde kullanılan örnek müşteri kayıtları kullanıcının gerçek veritabanına eklenmedi.
 
-Tek pencere düzenine geçildikten sonra toplam 75 kontrol geçti. Müşteri ve hizmet ekranları
-`UserControl` sayfalarına dönüştürüldü; üst menüyle aynı pencere içinde açılıyor.
+Tek pencere düzenine geçildiğinde 75 kontrol geçti. Müşteri ve hizmet ekranları
+`UserControl` sayfalarına dönüştürüldü. Birim listesi, uyarılar ve silme onayı uygulama
+penceresinde gösterilecek biçimde güncellendiğinde kontrol sayısı 114'e çıktı.
 
-Ana sayfanın içerik düğmeleri kaldırıldı; menü tek gezinme noktasıdır. Noktalı odak çerçeveleri
-yumuşak vurgularla değiştirildi. Birim listesi, uyarılar ve silme onayı uygulamanın içinde
-çizilir. Son doğrulamada 114 kontrol geçti; derleme sıfır hata ve sıfır uyarıdır.
+14 Aralık 2026 tarihinde DevExpress etkin çözüm derlemesi 0 hata ve 1 `DX1000` deneme
+uyarısıyla tamamlandı. Aynı doğrulamada aşağıdaki `--system-dpi` koşusu **158/158** geçti
+ve çıkış kodu `0` oldu.
 
-Uyarı ve onaylar açıklama alanının yerinde gösterilir; ana sayfa kaydırma gerektirmez.
-Normal ve minimum pencere boyutlarında, %100 ve %125 ölçekle alanların, mesajların
-ve düğmelerin kırpılmadan sığdığı kontrol edildi. Kayıt tabloları ve uzun not alanları
-gerektiğinde kendi içlerinde kaydırılır.
+```powershell
+dotnet run --no-build --project tests/KuruTemizlemeTakip.Tests -- --system-dpi
+```
+
+Hizmetler boş liste ve sonuçsuz arama metni ile Siparişler detayındaki sipariş numarası
+sığması Windows %125 (`DeviceDpi = 120`) ölçeğinde kontrol edildi. Bu düzeltmeler için
+fiziksel Windows %100 ölçeği yeniden ölçülmedi. Canlı model denemesinin kapsamı
+[Yerel yapay zekâ](#yerel-yapay-zekâ) bölümünde yer alıyor.
 
 ## Teknik kaynaklar
 
 - [Microsoft EF Core SQLite sağlayıcısı](https://learn.microsoft.com/en-us/ef/core/providers/sqlite)
 - [Microsoft EF Core migration belgeleri](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/)
 - [WinForms özel çizilen düğmelerde şeffaf arka plan sorunu](https://github.com/dotnet/winforms/issues/13496)
+- [DevExpress WinForms GridControl](https://docs.devexpress.com/WindowsForms/DevExpress.XtraGrid.GridControl)
 
 ## Geliştirme sırası
 
 1. İlk pencere ve yerel commit geçmişi tamamlandı; GitHub reposu oluşturuldu.
 2. Müşteri sınıfı, veritabanı ve müşteri kayıt işlemleri.
-3. Hizmetler tamamlandı; sırada siparişler, ücret hesabı ve durum takibi.
-4. DevExpress ekranları ve ana ekran özetleri.
-5. Yapay zekâ ile bilgilendirme taslağı.
-6. Doğrulama, rapor ve canlı demo.
+3. Hizmet kataloğu, fiyat ve aktiflik yönetimi.
+4. Siparişler, kalem fiyatlandırması, teslim durumu ve veritabanı güncellemesi.
+5. DevExpress sipariş bileşenleri ve yerel yapay zekâ istemcisi.
+
+Canlı anlatım ve kabul senaryosu için [demo akışına](docs/CANLI_DEMO.md) bakın.
 

@@ -31,7 +31,7 @@ internal static class UiPolishChecks
         customers.Kaydet(null, "Silme Denemesi", "05320000001", "");
         services.Kaydet(null, "Deneme Hizmeti", HizmetBirimi.Parca, 125.50m);
         int initialWindows = Application.OpenForms.Count;
-        using var home = new TestHome(customers, services)
+        using var home = new TestHome(customers, services, new SiparisService(db))
         {
             ShowInTaskbar = false, StartPosition = FormStartPosition.Manual, Location = new Point(-20000, -20000)
         };
@@ -39,7 +39,7 @@ internal static class UiPolishChecks
         Application.DoEvents();
         check(home.Controls.Find("denemeButton", true).Length == 0
             && home.Controls.Find("hizmetlerButton", true).Length == 0 && home.AcceptButton is null,
-            "Ana sayfada içerik düğmeleri ve gizli Enter kısayolu bulunmaz");
+            "Açılışta gizli bir sipariş kaydetme kısayolu bulunmaz");
 
         Find<ClayButton>(home, "hizmetlerMenuButton").PerformClick();
         var servicePage = Find<HizmetlerView>(home, "HizmetlerView");
@@ -97,6 +97,7 @@ internal static class UiPolishChecks
             "Müşteri doğrulaması da ayrı pencere açmadan gösterilir");
         home.DialogKey(Keys.Escape);
         var grid = Find<ClayDataGridView>(customerPage, "musterilerGrid");
+        int silinenId = customers.Listele().Single().Id;
         grid.Rows[0].Selected = true;
         Find<ClayButton>(customerPage, "silButton").PerformClick();
         check(customerPage.Bildirim.OnayBekliyor && customers.Listele().Count == 1
@@ -109,6 +110,12 @@ internal static class UiPolishChecks
         Find<ClayButton>(customerPage.Bildirim, "bildirimOnayButton").PerformClick();
         check(customers.Listele().Count == 0 && !customerPage.Bildirim.Visible,
             "Müşteri yalnızca sayfa içindeki açık silme onayıyla silinir");
+        Find<ClayTextBox>(customerPage, "adSoyadTextBox").Text = "Yeni Müşteri";
+        Find<ClayTextBox>(customerPage, "telefonTextBox").Text = "05320000002";
+        Find<ClayButton>(customerPage, "kaydetButton").PerformClick();
+        check(customers.Listele().Single().Id > silinenId && grid.Rows.Count == 1 &&
+            Equals(grid.Rows[0].Cells[0].FormattedValue, "1"),
+            "Tüm müşteriler silinip yeni kayıt eklenince ilk satır 1 görünür ve kayıt kimliği korunur");
         home.Close();
         CheckKeyboard(check);
     }
@@ -146,7 +153,8 @@ internal static class UiPolishChecks
         form.Close();
     }
 
-    private sealed class TestHome(IMusteriService customers, IHizmetService services) : AnaForm(customers, services)
+    private sealed class TestHome(IMusteriService customers, IHizmetService services, ISiparisService orders)
+        : AnaForm(customers, services, orders)
     { public bool DialogKey(Keys key) => ProcessDialogKey(key); }
 
     private sealed class TestCombo : ClayComboBox

@@ -42,6 +42,8 @@ public sealed class Musteri
             throw new ValidationException("Telefon numarasına yalnızca rakam ve telefon ayraçları yazın.");
 
         string rakamlar = new(giris.Where(char.IsAsciiDigit).ToArray());
+        if (giris.StartsWith('+') && (rakamlar.Length != 12 || !rakamlar.StartsWith("90")))
+            throw new ValidationException("Uluslararası biçimde +90 ile başlayıp 10 rakam yazın.");
         if (rakamlar.Length == 12 && rakamlar.StartsWith("90"))
             rakamlar = "0" + rakamlar[2..];
         else if (rakamlar.Length == 10)
@@ -49,6 +51,8 @@ public sealed class Musteri
 
         if (rakamlar.Length != 11 || !rakamlar.StartsWith('0') || rakamlar[1] == '0')
             throw new ValidationException("Geçerli bir Türkiye telefon numarası yazın. Örnek: 0532 123 45 67.");
+        if (rakamlar.AsSpan(1).IndexOfAnyExcept(rakamlar[1]) < 0)
+            throw new ValidationException("Alan kodu dahil 10 rakamın tamamı aynı olamaz.");
 
         return rakamlar;
     }

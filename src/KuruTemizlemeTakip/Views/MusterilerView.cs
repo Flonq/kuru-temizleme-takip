@@ -17,7 +17,8 @@ public partial class MusterilerView : UserControl
     {
         InitializeComponent();
         _service = service;
-        bildirim.DurumDegisti += (_, _) => altBaslikLabel.Visible = !bildirim.Acik;
+        musterilerGrid.SiraSutununuAyarla(siraColumn);
+        bildirim.DurumDegisti += (_, _) => durumLabel.Visible = !bildirim.Acik;
     }
 
     public IButtonControl KaydetDugmesi => kaydetButton;
@@ -41,7 +42,7 @@ public partial class MusterilerView : UserControl
     {
         var musteriler = _service.Listele(aramaTextBox.Text);
         musterilerGrid.EmptyText = string.IsNullOrWhiteSpace(aramaTextBox.Text)
-            ? "Henüz müşteri yok.\nSoldaki formdan ilk kaydı ekleyin."
+            ? "Henüz müşteri yok.\nİlk kaydı sağdaki formdan ekleyin."
             : "Aramanızla eşleşen müşteri bulunamadı.\nFarklı bir ad veya telefon deneyin.";
         musterilerGrid.DataSource = musteriler;
         musterilerGrid.ClearSelection();
@@ -99,7 +100,7 @@ public partial class MusterilerView : UserControl
     {
         if (SeciliMusteri is not { } musteri) return;
         _duzenlenenId = musteri.Id;
-        editorGroup.Text = $"Müşteri düzenle (#{musteri.Id})";
+        editorGroup.Text = "Müşteriyi düzenle";
         kaydetButton.Text = "Değişiklikleri kaydet";
         adSoyadTextBox.Text = musteri.AdSoyad;
         telefonTextBox.Text = musteri.Telefon;

@@ -15,24 +15,34 @@ public class ClayDataGridView : DataGridView
         BorderStyle = BorderStyle.None;
         EnableHeadersVisualStyles = false;
         BackgroundColor = ClayTheme.Surface;
-        GridColor = Color.FromArgb(229, 231, 242);
+        GridColor = ClayTheme.Line;
         CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
         ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
         ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-        ColumnHeadersHeight = 46;
-        ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(232, 229, 245);
-        ColumnHeadersDefaultCellStyle.ForeColor = ClayTheme.Ink;
-        ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(232, 229, 245);
-        ColumnHeadersDefaultCellStyle.SelectionForeColor = ClayTheme.Ink;
-        ColumnHeadersDefaultCellStyle.Padding = new Padding(10, 6, 10, 6);
-        ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+        ColumnHeadersHeight = 38;
+        ColumnHeadersDefaultCellStyle.BackColor = ClayTheme.Header;
+        ColumnHeadersDefaultCellStyle.ForeColor = ClayTheme.Muted;
+        ColumnHeadersDefaultCellStyle.SelectionBackColor = ClayTheme.Header;
+        ColumnHeadersDefaultCellStyle.SelectionForeColor = ClayTheme.Muted;
+        ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 4, 8, 4);
+        ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
         DefaultCellStyle.BackColor = ClayTheme.Surface;
         DefaultCellStyle.ForeColor = ClayTheme.Ink;
-        DefaultCellStyle.SelectionBackColor = Color.FromArgb(220, 212, 247);
+        DefaultCellStyle.SelectionBackColor = ClayTheme.Selection;
         DefaultCellStyle.SelectionForeColor = ClayTheme.Ink;
-        DefaultCellStyle.Padding = new Padding(10, 9, 10, 9);
-        AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(242, 243, 252);
-        RowTemplate.Height = 44;
+        DefaultCellStyle.Padding = new Padding(8, 7, 8, 7);
+        RowTemplate.Height = 40;
+    }
+
+    internal void SiraSutununuAyarla(DataGridViewColumn sutun)
+    {
+        sutun.SortMode = DataGridViewColumnSortMode.NotSortable;
+        CellFormatting += (_, e) =>
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex != sutun.Index) return;
+            e.Value = (e.RowIndex + 1).ToString();
+            e.FormattingApplied = true;
+        };
     }
 
     protected override void OnCellPainting(DataGridViewCellPaintingEventArgs e)

@@ -1,6 +1,5 @@
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
-using System.Drawing.Drawing2D;
 
 namespace KuruTemizlemeTakip.UI;
 
@@ -8,7 +7,6 @@ namespace KuruTemizlemeTakip.UI;
 public class ClayTextBox : UserControl
 {
     private readonly TextBox _editor;
-    private static readonly Color InputColor = Color.FromArgb(239, 240, 250);
 
     public ClayTextBox()
     {
@@ -16,14 +14,14 @@ public class ClayTextBox : UserControl
             | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw
             | ControlStyles.SupportsTransparentBackColor, true);
         BackColor = Color.Transparent;
-        Padding = new Padding(14, 8, 14, 8);
-        MinimumSize = new Size(0, 40);
-        Size = new Size(260, 40);
+        Padding = new Padding(11, 8, 11, 8);
+        MinimumSize = new Size(0, 36);
+        Size = new Size(260, 36);
         TabStop = false;
         _editor = new TextBox
         {
             BorderStyle = BorderStyle.None, Dock = DockStyle.Fill,
-            BackColor = InputColor, ForeColor = ClayTheme.Ink, Font = Font, TabIndex = 0
+            BackColor = ClayTheme.Surface, ForeColor = ClayTheme.Ink, Font = Font, TabIndex = 0
         };
         _editor.TextChanged += (_, _) => OnTextChanged(EventArgs.Empty);
         _editor.GotFocus += (_, _) => Invalidate();
@@ -63,20 +61,7 @@ public class ClayTextBox : UserControl
     {
         base.OnPaint(e);
         float scale = DeviceDpi / 96F;
-        var body = new RectangleF(1 * scale, 1 * scale, Width - 3 * scale, Height - 3 * scale);
-        if (body.Width < 2 || body.Height < 2) return;
-        e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        using var path = ClayTheme.Rounded(body, 13 * scale);
-        using var fill = new SolidBrush(InputColor);
-        e.Graphics.FillPath(fill, path);
-        using var bevel = new LinearGradientBrush(body,
-            Color.FromArgb(35, 118, 110, 157), Color.FromArgb(240, Color.White), 65F);
-        using var pen = new Pen(bevel, 2 * scale);
-        e.Graphics.DrawPath(pen, path);
-        if (ContainsFocus)
-        {
-            using var focusPen = new Pen(Color.FromArgb(165, ClayTheme.Accent), 1.5F * scale);
-            e.Graphics.DrawPath(focusPen, path);
-        }
+        ClayTheme.SurfacePaint(e.Graphics, new RectangleF(.5F, .5F, Width - 1, Height - 1),
+            ClayTheme.Surface, ContainsFocus ? ClayTheme.Accent : ClayTheme.Line, 5 * scale);
     }
 }

@@ -14,7 +14,7 @@ public sealed class ClayNotice : ClayCard
     {
         Name = "bildirim";
         AutoSize = false;
-        Padding = new Padding(20, 10, 20, 12);
+        Padding = new Padding(14, 6, 12, 6);
         Margin = Padding.Empty;
         Visible = false;
         var layout = new ClayTableLayoutPanel { Dock = DockStyle.Fill,
@@ -28,10 +28,11 @@ public sealed class ClayNotice : ClayCard
         var actions = new ClayFlowLayoutPanel { AutoSize = true, Anchor = AnchorStyles.Right,
             Margin = Padding.Empty, WrapContents = false };
         _dismiss = new ClayButton { Name = "bildirimKapatButton", AutoSize = true,
-            Text = "Anladım", Compact = true, MinimumSize = new Size(100, 44), TabIndex = 0 };
+            Text = "Anladım", Compact = true, MinimumSize = new Size(82, 34), Margin = new Padding(4, 0, 0, 0),
+            TabIndex = 0 };
         _confirm = new ClayButton { Name = "bildirimOnayButton", AutoSize = true,
             Text = "Evet, sil", Tone = ClayButtonTone.Danger, Compact = true,
-            MinimumSize = new Size(100, 44), TabIndex = 1 };
+            MinimumSize = new Size(82, 34), Margin = new Padding(4, 0, 0, 0), TabIndex = 1 };
         _dismiss.Click += (_, _) => Kapat();
         _confirm.Click += (_, _) => { var action = _confirmation; Kapat(); action?.Invoke(); };
         actions.Controls.Add(_dismiss);
@@ -53,10 +54,10 @@ public sealed class ClayNotice : ClayCard
     public event EventHandler? DurumDegisti;
 
     public void Goster(string baslik, string mesaj, bool hata = false)
-        => Ac(baslik, mesaj, hata ? ClayTheme.Peach : Color.FromArgb(250, 236, 215), null);
+        => Ac(baslik, mesaj, hata ? ClayTheme.DangerSurface : Color.FromArgb(255, 250, 236), null);
 
     public void OnayIste(string baslik, string mesaj, Action onay)
-        => Ac(baslik, mesaj, ClayTheme.Peach, onay);
+        => Ac(baslik, mesaj, ClayTheme.DangerSurface, onay);
 
     private void Ac(string baslik, string mesaj, Color renk, Action? onay)
     {
