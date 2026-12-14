@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http;
+using System.Text.Json;
 using KuruTemizlemeTakip.Services;
 
 internal static class BildirimTaslagiChecks
@@ -11,10 +12,16 @@ internal static class BildirimTaslagiChecks
         var servis = new BildirimTaslagiService(http, null);
         string metin = servis.OlusturAsync(42, "Hazır", new DateOnly(2026, 12, 15), CancellationToken.None)
             .GetAwaiter().GetResult();
-        dogrula(handler.ModelIstendi && handler.Istek.Contains("test-sohbet", StringComparison.Ordinal) &&
-            handler.Istek.Contains("42", StringComparison.Ordinal) &&
-            !handler.Istek.Contains("Telefon:", StringComparison.Ordinal) &&
-            metin == "Merhaba, 42 numaralı siparişiniz hazır.", "AI servisi yerel modelden dönen taslağı kullanır");
+        using var istek = JsonDocument.Parse(handler.Istek);
+        var govde = istek.RootElement;
+        dogrula(handler.ModelIstendi && govde.GetProperty("model").GetString() == "test-sohbet" &&
+            govde.GetProperty("max_tokens").GetInt32() == 850, "AI servisi sohbet modeli için 850 token ister");
+        var mesajlar = govde.GetProperty("messages");
+        var siparisMesaji = mesajlar[1];
+        dogrula(mesajlar.GetArrayLength() == 2 && siparisMesaji.GetProperty("role").GetString() == "user" &&
+            siparisMesaji.GetProperty("content").GetString() == "Sipariş: #42\nDurum: Hazır\nPlanlanan teslim: 15.12.2026",
+            "AI isteğinde yalnızca sipariş numarası, durum ve planlanan tarih bulunur");
+        dogrula(metin == "Merhaba, 42 numaralı siparişiniz hazır.", "AI servisi yalnızca modelin müşteri mesajını kullanır");
     }
 
     private sealed class ModelHandler : HttpMessageHandler
@@ -38,7 +45,7 @@ internal static class BildirimTaslagiChecks
             Istek = await request.Content!.ReadAsStringAsync(cancellationToken);
             return new HttpResponseMessage(HttpStatusCode.OK)
             {
-                Content = new StringContent("""{"choices":[{"message":{"content":"Merhaba, 42 numaralı siparişiniz hazır."}}]}""")
+                Content = new StringContent("""{"choices":[{"message":{"reasoning_content":"Müşteriye gösterilmemeli","content":"Merhaba, 42 numaralı siparişiniz hazır."}}]}""")
             };
         }
     }

@@ -39,15 +39,16 @@ public sealed class BildirimTaslagiService : IBildirimTaslagiService
         {
             model,
             temperature = 0.2,
-            max_tokens = 300,
+            max_tokens = 850,
             stream = false,
             messages = new[]
             {
                 new { role = "system", content = "Bir kuru temizleme işletmesi adına Türkçe müşteri mesajı yaz. " +
-                    "Yalnızca gönderime hazır, nazik ve en fazla üç cümlelik mesajı döndür. " +
-                    "Verilen sipariş numarası ve durumu kullan. Planlanan tarihi kesin teslim sözü olarak sunma. " +
-                    "Sipariş hazır veya teslim edildiyse planlanan tarihi yazmak zorunda değilsin. " +
-                    "İsim, ücret, adres, telefon ve çalışma saatleri uydurma." },
+                    "Yalnızca aşağıdaki biçimdeki kısa ve nazik mesajı döndür. Mesajı sadece verilen sipariş bilgilerine dayandır. " +
+                    "İlk cümle: Merhaba, {sipariş numarası} numaralı siparişinizin durumu: {durum}. " +
+                    "Durum Hazır veya Teslim edildi ise burada bitir. Diğer durumlarda ikinci cümle: Planlanan teslim tarihi: {tarih}. " +
+                    "Yer tutucuların yerine verilen numarayı, durumu ve gerekiyorsa tarihi aynen yaz. " +
+                    "Başka cümle, teslim alma yöntemi, mağazaya gelme yönlendirmesi, adres veya kesin teslim sözü ekleme." },
                 new { role = "user", content =
                     $"Sipariş: #{siparisNo}\nDurum: {durum}\nPlanlanan teslim: {planlananTeslim:dd.MM.yyyy}" }
             }
