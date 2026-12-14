@@ -22,6 +22,7 @@ public partial class HizmetlerView : UserControl
     {
         InitializeComponent();
         _service = service;
+        hizmetlerGrid.SiraSutununuAyarla(siraColumn);
         bildirim.DurumDegisti += (_, _) => durumLabel.Visible = !bildirim.Acik;
         birimComboBox.Items.AddRange([new BirimSecenegi(HizmetBirimi.Parca, "Parça"),
             new BirimSecenegi(HizmetBirimi.Kilogram, "Kilogram")]);
@@ -49,7 +50,7 @@ public partial class HizmetlerView : UserControl
     private void ListeyiYenile()
     {
         var hizmetler = _service.Listele(aramaTextBox.Text, sadeceAktiflerCheckBox.Checked);
-        hizmetlerGrid.EmptyText = "Hizmet bulunamadı.\nSoldan yeni hizmet ekleyebilir veya aramanızı değiştirebilirsiniz.";
+        hizmetlerGrid.EmptyText = "Hizmet bulunamadı.\nYeni hizmet ekleyebilir veya aramanızı değiştirebilirsiniz.";
         hizmetlerGrid.DataSource = hizmetler;
         hizmetlerGrid.ClearSelection();
         durumLabel.Text = $"{hizmetler.Count} hizmet listeleniyor.";
@@ -110,7 +111,7 @@ public partial class HizmetlerView : UserControl
     {
         if (SeciliHizmet is not { } hizmet) return;
         _duzenlenenId = hizmet.Id;
-        editorCard.Text = $"Hizmet düzenle (#{hizmet.Id})";
+        editorCard.Text = "Hizmeti düzenle";
         kaydetButton.Text = "Değişiklikleri kaydet";
         adTextBox.Text = hizmet.Ad;
         birimComboBox.SelectedIndex = hizmet.Birim == HizmetBirimi.Parca ? 0 : 1;

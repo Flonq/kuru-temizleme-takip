@@ -97,6 +97,7 @@ internal static class UiPolishChecks
             "Müşteri doğrulaması da ayrı pencere açmadan gösterilir");
         home.DialogKey(Keys.Escape);
         var grid = Find<ClayDataGridView>(customerPage, "musterilerGrid");
+        int silinenId = customers.Listele().Single().Id;
         grid.Rows[0].Selected = true;
         Find<ClayButton>(customerPage, "silButton").PerformClick();
         check(customerPage.Bildirim.OnayBekliyor && customers.Listele().Count == 1
@@ -109,6 +110,12 @@ internal static class UiPolishChecks
         Find<ClayButton>(customerPage.Bildirim, "bildirimOnayButton").PerformClick();
         check(customers.Listele().Count == 0 && !customerPage.Bildirim.Visible,
             "Müşteri yalnızca sayfa içindeki açık silme onayıyla silinir");
+        Find<ClayTextBox>(customerPage, "adSoyadTextBox").Text = "Yeni Müşteri";
+        Find<ClayTextBox>(customerPage, "telefonTextBox").Text = "05320000002";
+        Find<ClayButton>(customerPage, "kaydetButton").PerformClick();
+        check(customers.Listele().Single().Id > silinenId && grid.Rows.Count == 1 &&
+            Equals(grid.Rows[0].Cells[0].FormattedValue, "1"),
+            "Tüm müşteriler silinip yeni kayıt eklenince ilk satır 1 görünür ve kayıt kimliği korunur");
         home.Close();
         CheckKeyboard(check);
     }

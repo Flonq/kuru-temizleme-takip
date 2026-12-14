@@ -34,6 +34,17 @@ public class ClayDataGridView : DataGridView
         RowTemplate.Height = 40;
     }
 
+    internal void SiraSutununuAyarla(DataGridViewColumn sutun)
+    {
+        sutun.SortMode = DataGridViewColumnSortMode.NotSortable;
+        CellFormatting += (_, e) =>
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex != sutun.Index) return;
+            e.Value = (e.RowIndex + 1).ToString();
+            e.FormattingApplied = true;
+        };
+    }
+
     protected override void OnCellPainting(DataGridViewCellPaintingEventArgs e)
     {
         base.OnCellPainting(e);

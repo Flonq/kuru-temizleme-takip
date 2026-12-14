@@ -17,6 +17,7 @@ public partial class MusterilerView : UserControl
     {
         InitializeComponent();
         _service = service;
+        musterilerGrid.SiraSutununuAyarla(siraColumn);
         bildirim.DurumDegisti += (_, _) => durumLabel.Visible = !bildirim.Acik;
     }
 
@@ -99,7 +100,7 @@ public partial class MusterilerView : UserControl
     {
         if (SeciliMusteri is not { } musteri) return;
         _duzenlenenId = musteri.Id;
-        editorGroup.Text = $"Müşteri düzenle (#{musteri.Id})";
+        editorGroup.Text = "Müşteriyi düzenle";
         kaydetButton.Text = "Değişiklikleri kaydet";
         adSoyadTextBox.Text = musteri.AdSoyad;
         telefonTextBox.Text = musteri.Telefon;

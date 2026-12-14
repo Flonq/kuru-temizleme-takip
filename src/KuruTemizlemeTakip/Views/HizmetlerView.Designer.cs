@@ -36,7 +36,7 @@ partial class HizmetlerView
         aramaTextBox = new ClayTextBox();
         sadeceAktiflerCheckBox = new ClayCheckBox();
         hizmetlerGrid = new ClayDataGridView();
-        idColumn = new DataGridViewTextBoxColumn();
+        siraColumn = new DataGridViewTextBoxColumn();
         adColumn = new DataGridViewTextBoxColumn();
         birimColumn = new DataGridViewTextBoxColumn();
         fiyatColumn = new DataGridViewTextBoxColumn();
@@ -223,13 +223,12 @@ partial class HizmetlerView
         hizmetlerGrid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
         hizmetlerGrid.EmptyText = "Hizmet kayıtları hazırlanıyor...";
         hizmetlerGrid.TabIndex = 2;
-        hizmetlerGrid.Columns.AddRange(idColumn, adColumn, birimColumn, fiyatColumn, durumColumn);
+        hizmetlerGrid.Columns.AddRange(siraColumn, adColumn, birimColumn, fiyatColumn, durumColumn);
         hizmetlerGrid.SelectionChanged += SecimDegisti;
         hizmetlerGrid.CellDoubleClick += Grid_CellDoubleClick;
-        idColumn.HeaderText = "No";
-        idColumn.DataPropertyName = "Id";
-        idColumn.FillWeight = 30;
-        idColumn.MinimumWidth = 60;
+        siraColumn.HeaderText = "Sıra";
+        siraColumn.FillWeight = 30;
+        siraColumn.MinimumWidth = 60;
         adColumn.HeaderText = "Hizmet adı";
         adColumn.DataPropertyName = "Ad";
         adColumn.FillWeight = 160;
@@ -317,7 +316,7 @@ partial class HizmetlerView
     private ClayTextBox aramaTextBox;
     private ClayCheckBox sadeceAktiflerCheckBox;
     private ClayDataGridView hizmetlerGrid;
-    private DataGridViewTextBoxColumn idColumn;
+    private DataGridViewTextBoxColumn siraColumn;
     private DataGridViewTextBoxColumn adColumn;
     private DataGridViewTextBoxColumn birimColumn;
     private DataGridViewTextBoxColumn fiyatColumn;

@@ -4,17 +4,23 @@ namespace KuruTemizlemeTakip.UI;
 
 public static class ClayTheme
 {
-    public static readonly Color Canvas = Color.FromArgb(247, 248, 247);
+    public static readonly Color Canvas = Color.FromArgb(244, 246, 248);
     public static readonly Color Surface = Color.White;
-    public static readonly Color Ink = Color.FromArgb(28, 43, 46);
-    public static readonly Color Muted = Color.FromArgb(82, 99, 102);
-    public static readonly Color Line = Color.FromArgb(222, 229, 228);
-    public static readonly Color Header = Color.FromArgb(244, 247, 246);
-    public static readonly Color Selection = Color.FromArgb(231, 242, 241);
+    public static readonly Color Ink = Color.FromArgb(23, 37, 45);
+    public static readonly Color Muted = Color.FromArgb(95, 111, 121);
+    public static readonly Color Line = Color.FromArgb(226, 232, 237);
+    public static readonly Color Header = Color.FromArgb(248, 250, 252);
+    public static readonly Color Selection = Color.FromArgb(234, 244, 245);
     public static readonly Color DangerSurface = Color.FromArgb(255, 244, 241);
-    public static readonly Color Danger = Color.FromArgb(149, 49, 41);
-    public static readonly Color Accent = Color.FromArgb(21, 77, 81);
-    internal static readonly Font BaslikFontu = new("Segoe UI", 23F, FontStyle.Bold);
+    public static readonly Color Danger = Color.FromArgb(166, 48, 42);
+    public static readonly Color Accent = Color.FromArgb(18, 92, 102);
+    public static readonly Color Sidebar = Color.FromArgb(15, 42, 54);
+    public static readonly Color SidebarActive = Color.FromArgb(28, 86, 98);
+    public static readonly Color SidebarHover = Color.FromArgb(23, 57, 72);
+    public static readonly Color SidebarInk = Color.FromArgb(207, 222, 228);
+    public static readonly Color SidebarLine = Color.FromArgb(29, 63, 78);
+    public static readonly Color HighlightFlash = Color.FromArgb(214, 241, 234);
+    internal static readonly Font BaslikFontu = new("Segoe UI", 21F, FontStyle.Bold);
 
     internal static void PaintBackground(Control control, Graphics graphics)
     {

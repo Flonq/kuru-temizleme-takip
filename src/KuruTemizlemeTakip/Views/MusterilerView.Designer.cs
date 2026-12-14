@@ -34,7 +34,7 @@ partial class MusterilerView
         aramaLabel = new Label();
         aramaTextBox = new ClayTextBox();
         musterilerGrid = new ClayDataGridView();
-        idColumn = new DataGridViewTextBoxColumn();
+        siraColumn = new DataGridViewTextBoxColumn();
         adColumn = new DataGridViewTextBoxColumn();
         telefonColumn = new DataGridViewTextBoxColumn();
         aciklamaColumn = new DataGridViewTextBoxColumn();
@@ -216,12 +216,11 @@ partial class MusterilerView
         musterilerGrid.RowHeadersVisible = false;
         musterilerGrid.BackgroundColor = ClayTheme.Surface;
         musterilerGrid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
-        musterilerGrid.Columns.AddRange(idColumn, adColumn, telefonColumn, aciklamaColumn);
+        musterilerGrid.Columns.AddRange(siraColumn, adColumn, telefonColumn, aciklamaColumn);
         musterilerGrid.SelectionChanged += SecimDegisti;
         musterilerGrid.CellDoubleClick += Grid_CellDoubleClick;
-        idColumn.DataPropertyName = "Id";
-        idColumn.HeaderText = "No";
-        idColumn.FillWeight = 30;
+        siraColumn.HeaderText = "Sıra";
+        siraColumn.FillWeight = 30;
         adColumn.DataPropertyName = "AdSoyad";
         adColumn.HeaderText = "Ad soyad";
         adColumn.FillWeight = 110;
@@ -307,7 +306,7 @@ partial class MusterilerView
     private Label aramaLabel;
     private ClayTextBox aramaTextBox;
     private ClayDataGridView musterilerGrid;
-    private DataGridViewTextBoxColumn idColumn;
+    private DataGridViewTextBoxColumn siraColumn;
     private DataGridViewTextBoxColumn adColumn;
     private DataGridViewTextBoxColumn telefonColumn;
     private DataGridViewTextBoxColumn aciklamaColumn;
