@@ -35,10 +35,11 @@ yapay zekâ ile müşteri bilgilendirme taslağı üreten bir masaüstü uygulam
 
 1. `KuruTemizlemeTakip.sln` dosyasını açın.
 2. Çözümün yüklenmesini bekleyin.
-3. `F5` tuşuna basın veya yeşil Başlat düğmesini kullanın.
+3. `F5` tuşuna basın veya yeşil Başlat düğmesini kullanın. Uygulama **Ana sayfa** ile açılır.
 4. Sol menüdeki **Müşteriler** ve **Hizmetler** sayfalarından birer demo kaydı oluşturun.
-5. **Siparişler → Yeni sipariş** ile formu açın. Müşteri, planlanan tarih, hizmet ve miktarı seçin.
-   **Ekle** ile kalemi siparişe katın ve **Kaydet** ile tamamlayın.
+5. Sol menüden **Ana sayfa**ya dönüp **Yeni sipariş** düğmesiyle formu açın.
+   Müşteri, planlanan teslim tarihi, hizmet ve miktarı seçin. **Ekle** ile kalemi siparişe
+   katın ve **Kaydet** ile tamamlayın.
 6. Listeden sipariş seçin. Sağ panelde **Temizliğe al**, **Hazır işaretle** ve **Teslim et** işlemlerini deneyin.
 
 ## Komut satırı
@@ -58,10 +59,15 @@ dotnet run --project src/KuruTemizlemeTakip/KuruTemizlemeTakip.csproj
    Birden çok model varsa `KURU_TEMIZLEME_AI_MODEL` ortam değişkenini
    LM Studio'daki model kimliğine ayarlayın ve uygulamayı yeniden başlatın.
 3. Sipariş listesinden bir kayıt seçip sağ paneldeki **Mesaj taslağı** düğmesine basın.
-   Taslağı ekranda düzenleyebilir ve panoya kopyalayabilirsiniz.
+   Taslağı ekranda düzenleyin ve **Kopyala** düğmesiyle panoya alın.
 
 Uygulama yerel modele sipariş numarası, durum ve planlanan teslim tarihini gönderir.
 Müşteri adı, telefon ve not alanı model isteğine eklenmez. Mesajı kullanıcı manuel iletir.
+14 Aralık 2026 tarihli canlı WinForms denemesinde `google/gemma-4-e4b` modeli **Hazır** ve
+**Temizleniyor** durumları için Türkçe taslak üretti. Temizleniyor taslağında planlanan teslim
+tarihi doğru gösterildi. Düzenlenen Hazır taslağı **Kopyala** ile panoya birebir aktarıldı.
+**Alındı** ve **Teslim edildi** durumlarında canlı taslak denemesi yapılmadı.
+
 [LM Studio API belgesi](https://lmstudio.ai/docs/developer/openai-compat)
 
 ### DevExpress paketleri çevrimdışı olduğunda
@@ -76,7 +82,7 @@ dotnet run -p:DevExpressEtkin=false --project tests/KuruTemizlemeTakip.Tests
 
 ## Veri saklama
 
-İlk kayıt ekranı açıldığında veritabanı otomatik hazırlanır.
+Uygulama açılırken Ana sayfadaki sipariş özeti için veritabanı otomatik hazırlanır.
 
 ```text
 %LOCALAPPDATA%\KuruTemizlemeTakip\takip.db
@@ -84,8 +90,12 @@ dotnet run -p:DevExpressEtkin=false --project tests/KuruTemizlemeTakip.Tests
 
 Kayıtlar uygulama kapanınca ve proje yeniden derlenince korunur.
 Telefonlar Türkiye numarası olarak, başında sıfır bulunan 11 rakamla saklanır.
+Uluslararası girişte +90 biçimi kullanılır. Baştaki 0 ve ülke kodu çıkarıldığında
+10 rakamın tamamı aynı olan numaralar yeni kayıt ve güncellemelerde reddedilir.
 Örneğin `0532 123 45 67`, `5321234567` ve `+90 532 123 45 67` aynı numaradır.
 Bu ilk sürümde her telefon bir müşteriye aittir.
+Müşteri ve hizmet tablolarındaki **Sıra** sütunu görünür satırları 1'den başlatır.
+Sipariş numaraları kayıtların kalıcı referansıdır.
 Beklenmeyen hatalar aynı klasörde `hatalar.log` dosyasına kaydedilir.
 
 Hizmetler **Hizmetler** ekranından yönetilir. Fiyatlar `125,50` veya `125.50`
@@ -100,9 +110,15 @@ değişiklik ve silme yalnızca açık siparişlere uygulanır.
 
 ## Tasarım
 
-Uygulama **Siparişler** ile açılır. Sağ panel, sipariş seçildiğinde ayrıntıları ve ilgili
-eylemleri gösterir. **Yeni sipariş** bu alanda kayıt formunu açar. Müşteri ve hizmet
-sayfalarında liste sol, kayıt alanı sağ taraftadır.
+Uygulama **Ana sayfa** ile açılır. Özet kartları **Alındı**, **Temizleniyor**, **Hazır** ve
+**Teslim edildi** durumlarındaki sipariş sayılarını gösterir. Ana sayfaya dönüldüğünde
+sayılar yenilenir. **Yeni sipariş** Siparişler sayfasındaki kayıt formunu, **Siparişleri gör**
+sipariş listesini açar. Sol menüden Müşteriler ve Hizmetler sayfalarına da geçilebilir.
+Siparişler sayfasında bir kayıt seçildiğinde sağ panel ayrıntıları ve ilgili eylemleri gösterir.
+Müşteri ve hizmet sayfalarında liste sol, kayıt alanı sağ taraftadır.
+
+Tam ekrana geçmek veya önceki pencere boyutuna ve konumuna dönmek için `F11` tuşunu
+ya da başlık çubuğundaki **Tam ekran** / **Pencereye dön** düğmesini kullanın.
 
 `UI/` klasöründeki ortak bileşenler düz yüzeyleri, ince sınırları, klavye odağını ve
 satır içi durum görünümlerini yönetir. Arayüz Windows DPI ölçeğine göre boyutlanır.
@@ -166,21 +182,22 @@ Normal ve minimum pencere boyutlarının görüntüleri uygulama kontrollerinden
 Yeni giriş alanları ve düğmelerle ekleme, arama ve güncelleme, ayrı bir deneme veritabanında kontrol edildi.
 Önizlemelerde kullanılan örnek müşteri kayıtları kullanıcının gerçek veritabanına eklenmedi.
 
-Tek pencere düzenine geçildikten sonra toplam 75 kontrol geçti. Müşteri ve hizmet ekranları
-`UserControl` sayfalarına dönüştürüldü; üst menüyle aynı pencere içinde açılıyor.
+Tek pencere düzenine geçildiğinde 75 kontrol geçti. Müşteri ve hizmet ekranları
+`UserControl` sayfalarına dönüştürüldü. Birim listesi, uyarılar ve silme onayı uygulama
+penceresinde gösterilecek biçimde güncellendiğinde kontrol sayısı 114'e çıktı.
 
-Ana sayfanın içerik düğmeleri kaldırıldı; menü tek gezinme noktasıdır. Noktalı odak çerçeveleri
-yumuşak vurgularla değiştirildi. Birim listesi, uyarılar ve silme onayı uygulamanın içinde
-çizilir. Son doğrulamada 114 kontrol geçti; derleme sıfır hata ve sıfır uyarıdır.
+14 Aralık 2026 tarihinde DevExpress etkin çözüm derlemesi 0 hata ve 1 `DX1000` deneme
+uyarısıyla tamamlandı. Aynı doğrulamada aşağıdaki `--system-dpi` koşusu **158/158** geçti
+ve çıkış kodu `0` oldu.
 
-Uyarı ve onaylar açıklama alanının yerinde gösterilir; ana sayfa kaydırma gerektirmez.
-Normal ve minimum pencere boyutlarında, %100 ve %125 ölçekle önceki ekranların, mesajların
-ve düğmelerin kırpılmadan sığdığı kontrol edildi. Kayıt tabloları ve uzun not alanları
-gerektiğinde kendi içlerinde kaydırılır.
+```powershell
+dotnet run --no-build --project tests/KuruTemizlemeTakip.Tests -- --system-dpi
+```
 
-11 Aralık 2026: sipariş akışı ve model API'sini taklit eden istemci testi, DevExpress'siz
-geliştirme derlemesinde doğrulandı. Gerçek DevExpress paketleriyle derleme ve yerel sohbet
-modeliyle canlı mesaj üretimi teslim öncesi doğrulanacak.
+Hizmetler boş liste ve sonuçsuz arama metni ile Siparişler detayındaki sipariş numarası
+sığması Windows %125 (`DeviceDpi = 120`) ölçeğinde kontrol edildi. Bu düzeltmeler için
+fiziksel Windows %100 ölçeği yeniden ölçülmedi. Canlı model denemesinin kapsamı
+[Yerel yapay zekâ](#yerel-yapay-zekâ) bölümünde yer alıyor.
 
 ## Teknik kaynaklar
 
