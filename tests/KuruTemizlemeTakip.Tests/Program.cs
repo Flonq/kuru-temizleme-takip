@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using KuruTemizlemeTakip.Data;
+using KuruTemizlemeTakip.Models;
 using KuruTemizlemeTakip.Services;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -50,6 +51,11 @@ try
         "Biçimlendirilmiş telefonla arama çalışır");
     Dogrula(service.Listele("Bulunmayan").Count == 0, "Sonuçsuz arama boş liste verir");
     Reddedilmeli(() => service.Kaydet(null, "Ayşe", "5321234567", ""), "Aynı numaranın farklı yazımı çift kayıt oluşturmaz");
+    Reddedilmeli(() => service.Kaydet(null, "Ayşe", "+90 555 555 55 55", ""), "Tek rakamdan oluşan numara uluslararası biçimde de reddedilir");
+    Reddedilmeli(() => service.Kaydet(null, "Ayşe", "05555555555", ""), "Tek rakamdan oluşan numara yerel biçimde de reddedilir");
+    Reddedilmeli(() => service.Kaydet(null, "Ayşe", "+532 111 22 33", ""), "Artı işareti kullanılan numarada ülke kodu aranır");
+    Dogrula(Musteri.TelefonuDuzenle("+90 532 555 55 55") == "05325555555",
+        "Alan kodu farklı olan tekrarlı abone numarası kabul edilir");
     Reddedilmeli(() => service.Kaydet(null, " ", "05321112233", ""), "Boş ad reddedilir");
     Reddedilmeli(() => service.Kaydet(null, new string('a', 101), "05321112233", ""), "Uzun ad reddedilir");
     Reddedilmeli(() => service.Kaydet(null, "Ayşe", "123", ""), "Eksik telefon reddedilir");
@@ -61,6 +67,7 @@ try
     service.Kaydet(null, "İpek Kaya", "05321112233", "");
     Reddedilmeli(() => service.Kaydet(musteri.Id, "Bozulmamalı", "05321112233", ""), "Güncellemede başka müşterinin numarası reddedilir");
     Reddedilmeli(() => service.Kaydet(musteri.Id, "", "05321234567", ""), "Geçersiz güncelleme reddedilir");
+    Reddedilmeli(() => service.Kaydet(musteri.Id, "Bozulmamalı", "5555555555", ""), "Tek rakamdan oluşan numarayla güncelleme reddedilir");
     Dogrula(service.Listele().Single(m => m.Id == musteri.Id).AdSoyad == "Işıl Yılmaz", "Geçersiz güncellemeler eski kaydı bozmaz");
     Reddedilmeli(() => service.Kaydet(int.MaxValue, "Bulunmayan", "05324445566", ""), "Olmayan kayıt güncellenmez");
     using (var db = new TakipDbContext(TakipDbContext.AyarlariOlustur(testDb)))
